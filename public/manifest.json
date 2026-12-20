@@ -1,0 +1,65 @@
+{
+  "id": "/",
+  "name": "LAK44 Casino & Sports Betting",
+  "short_name": "LAK44 App",
+  "description": "24/7 Live Casino, Sportsbook & Instant Cashout Official App",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#070b19",
+  "theme_color": "#070b19",
+  "lang": "bn",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/images/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/pwa-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["games", "entertainment", "sports"],
+  "shortcuts": [
+    {
+      "name": "ডিপোজিট (Deposit)",
+      "short_name": "ডিপোজিট",
+      "description": "ইনস্ট্যান্ট ডিপোজিট করুন",
+      "url": "/deposit",
+      "icons": [{ "src": "/images/pwa-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "উইথড্র (Withdraw)",
+      "short_name": "উইথড্র",
+      "description": "দ্রুত ক্যাশআউট করুন",
+      "url": "/withdraw",
+      "icons": [{ "src": "/images/pwa-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "প্রোমোশন (Promotions)",
+      "short_name": "অফার",
+      "description": "বোনাস দাবি করুন",
+      "url": "/promotions",
+      "icons": [{ "src": "/images/pwa-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
