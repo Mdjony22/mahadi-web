@@ -79,7 +79,7 @@
       "@@context": "https://schema.org",
       "@type": "WebSite",
       "name": "{{ $siteName }}",
-      "alternateName": "LAK44 Gaming Platform",
+      "alternateName": "{{ $siteName }} Gaming Platform",
       "url": "{{ url('/') }}/",
       "description": "{{ $seoDescription }}",
       "potentialAction": {
@@ -3345,7 +3345,7 @@ s0.parentNode.insertBefore(s1,s0);
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <div class="sidebar" id="sidebarMenu">
         <div class="sidebar-header">
-            <span>Lak44 Menu</span>
+            <span>{{ $siteName }} Menu</span>
             <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
         </div>
         <div class="sidebar-menu-list">

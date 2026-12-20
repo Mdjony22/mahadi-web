@@ -255,7 +255,7 @@ export default function AllGamesPage() {
                       <div className="provider-full-logo-box">
                         {prov.logo ? (
                           <img
-                            src={prov.logo}
+                            src={resolveGameImageUrl(prov.logo)}
                             alt={prov.name}
                             loading="lazy"
                             decoding="async"
@@ -350,7 +350,7 @@ export default function AllGamesPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               {selectedProvider.logo ? (
                 <img
-                  src={selectedProvider.logo}
+                  src={resolveGameImageUrl(selectedProvider.logo)}
                   alt={selectedProvider.name}
                   style={{ maxHeight: '36px', maxWidth: '80px', objectFit: 'contain' }}
                   loading="lazy"

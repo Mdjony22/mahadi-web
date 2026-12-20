@@ -170,7 +170,7 @@ const ProvidersMarquee = React.memo(function ProvidersMarquee({ providers, onSel
             >
               {prov.logo ? (
                 <img
-                  src={prov.logo}
+                  src={resolveGameImageUrl(prov.logo)}
                   alt={prov.name}
                   className="provider-logo-img"
                   loading="lazy"
@@ -603,8 +603,8 @@ export default function HomePage() {
                 <span className="ticker-item">
                   <i className="fa-solid fa-volume-high" style={{ color: '#fbbf24', marginRight: '6px' }}></i>
                   {t(
-                    'Bkash77-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, সর্বোচ্চ নিরাপত্তা ও ২৪/৭ লাইভ সাপোর্ট উপভোগ করুন।',
-                    'Welcome to Bkash77! Enjoy premium gaming, 24/7 support & instant cashout.'
+                    `${initData?.settings?.site_name || 'Lak44'}-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, সর্বোচ্চ নিরাপত্তা ও ২৪/৭ লাইভ সাপোর্ট উপভোগ করুন।`,
+                    `Welcome to ${initData?.settings?.site_name || 'Lak44'}! Enjoy premium gaming, 24/7 support & instant cashout.`
                   )}
                 </span>
               )}
@@ -907,12 +907,12 @@ export default function HomePage() {
       {/* 9. Company Details & Trust Badges */}
       <div className="company-about-section">
         <div className="company-title">
-          {initData?.site_settings?.site_title || 'Bkash77 Bangladesh Premier Gaming'}
+          {initData?.settings?.company_title_en || initData?.site_settings?.site_title || `${initData?.settings?.site_name || 'Lak44'} Bangladesh Premier Gaming`}
         </div>
         <div className="company-desc">
           {t(
-            'Bkash77 হলো বাংলাদেশের শীর্ষস্থানীয় অনলাইন গেমিং ও এন্টারটেইনমেন্ট প্ল্যাটফর্ম। আমরা নিশ্চিত করি ১০০% বিশ্বস্ততা, দ্রুততম ডিপোজিট ও উইথড্র, এবং ২৪/৭ বন্ধুত্বপূর্ণ কাস্টমার সাপোর্ট। আমাদের সাথে নিরাপদ ও দায়িত্বশীলভাবে গেম খেলুন।',
-            'Bkash77 is Bangladesh\'s leading online gaming and entertainment platform, delivering top security, fast deposits & cashouts, and 24/7 customer assistance.'
+            `${initData?.settings?.site_name || 'Lak44'} হলো বাংলাদেশের শীর্ষস্থানীয় অনলাইন গেমিং ও এন্টারটেইনমেন্ট প্ল্যাটফর্ম। আমরা নিশ্চিত করি ১০০% বিশ্বস্ততা, দ্রুততম ডিপোজিট ও উইথড্র, এবং ২৪/৭ বন্ধুত্বপূর্ণ কাস্টমার সাপোর্ট। আমাদের সাথে নিরাপদ ও দায়িত্বশীলভাবে গেম খেলুন।`,
+            `${initData?.settings?.site_name || 'Lak44'} is Bangladesh's leading online gaming and entertainment platform, delivering top security, fast deposits & cashouts, and 24/7 customer assistance.`
           )}
         </div>
         <div className="trust-badges">

@@ -31,8 +31,8 @@ export default function PauseNotificationModal() {
         const title = config.title || (isBn ? 'জরুরি নোটিশ' : 'System Notice');
         const options = {
           body: config.message || '',
-          icon: '/images/logo.png',
-          badge: '/images/logo.png',
+          icon: window.__INITIAL_DATA__?.settings?.site_logo || '/images/logo.png',
+          badge: window.__INITIAL_DATA__?.settings?.site_logo || '/images/logo.png',
           vibrate: [200, 100, 200, 100, 200],
           tag: 'lak44-pause-' + (config.updated_at || '1'),
           renotify: true,
@@ -129,11 +129,12 @@ export default function PauseNotificationModal() {
 
   const handleAction = () => {
     handleClose();
-    if (pauseConfig.link) {
-      if (pauseConfig.link.startsWith('http')) {
-        window.open(pauseConfig.link, '_blank');
-      } else {
-        window.location.href = pauseConfig.link;
+    const link = String(pauseConfig.link || '').trim();
+    if (link) {
+      if (link.startsWith('http://') || link.startsWith('https://')) {
+        window.open(link, '_blank', 'noopener,noreferrer');
+      } else if (link.startsWith('/')) {
+        window.location.href = link;
       }
     }
   };

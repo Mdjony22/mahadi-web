@@ -140,7 +140,7 @@ export default function LakDialog() {
           {/* Cloud Server Chip Badge */}
           <div className="cyber-loader-chip">
             <span className="cyber-pulse-dot"></span>
-            <span>LAK44 CLOUD ENGINE</span>
+            <span>{`${(window.__INITIAL_DATA__?.settings?.site_name || 'SYSTEM').toUpperCase()} CLOUD ENGINE`}</span>
           </div>
 
           {/* Dynamic Game Title */}

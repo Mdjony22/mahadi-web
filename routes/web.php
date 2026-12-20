@@ -184,6 +184,18 @@ $servePlayerSpa = function (\Illuminate\Http\Request $request) {
 
             $jsonBootstrap = json_encode($bootstrapPayload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
             $injectedScript = '<script id="bkash77-preboot">window.__INITIAL_DATA__ = ' . $jsonBootstrap . ';</script>';
+
+            // Dynamically apply site_name and favicon from Admin Settings across HTML title, meta tags, and JSON-LD
+            $dynSiteName = e($publicData['settings']['site_name'] ?? 'Lak44');
+            $dynFavicon = trim((string) ($publicData['settings']['site_favicon'] ?? ''));
+            if ($dynSiteName !== '' && $dynSiteName !== 'Lak44') {
+                $html = str_replace('Lak44', $dynSiteName, $html);
+                $html = str_replace('LAK44', strtoupper($dynSiteName), $html);
+            }
+            if ($dynFavicon !== '' && $dynFavicon !== '/favicon.ico') {
+                $safeFav = e($dynFavicon);
+                $html = str_replace('href="/favicon.ico"', 'href="' . $safeFav . '"', $html);
+            }
         } catch (\Throwable $e) {
             $injectedScript = '';
         }

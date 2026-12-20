@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 // Providers
 import { ThemeProvider } from './context/ThemeContext';
 import { LangProvider } from './context/LangContext';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 
 // Components
 import Navbar from './components/Navbar';
@@ -34,6 +34,21 @@ import AllGamesPage from './pages/AllGamesPage';
 
 function AppLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { initData } = useAuth();
+
+  useEffect(() => {
+    const siteName = initData?.settings?.site_name;
+    if (siteName) {
+      document.title = `${siteName} - সেরা অনলাইন গেমিং প্ল্যাটফর্ম`;
+    }
+    const favicon = initData?.settings?.site_favicon;
+    if (favicon) {
+      const iconLinks = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]');
+      iconLinks.forEach((link) => {
+        link.setAttribute('href', favicon);
+      });
+    }
+  }, [initData?.settings?.site_name, initData?.settings?.site_favicon]);
 
   return (
     <div className="app-container" style={{ minHeight: '100vh', position: 'relative' }}>

@@ -379,7 +379,7 @@ export default function CategoryGamesPage({ defaultCategory }) {
                 >
                   {prov.logo ? (
                     <img
-                      src={prov.logo}
+                      src={resolveGameImageUrl(prov.logo)}
                       alt={prov.name}
                       style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                       onError={(e) => {

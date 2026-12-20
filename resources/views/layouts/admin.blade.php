@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Panel') - Lak44 Enterprise Dashboard</title>
     @php
         $adminAuthUser = Auth::guard('admin')->user() ?? Auth::user();
         $adminFavicon = \App\Models\Setting::get('favicon') ?: \App\Models\Setting::get('site_favicon');
+        $adminSiteName = \App\Models\Setting::get('site_name', 'Lak44');
     @endphp
+    <title>@yield('title', 'Admin Panel') - {{ $adminSiteName }} Enterprise Dashboard</title>
     @if(!empty($adminFavicon))
         <link rel="icon" type="image/x-icon" href="{{ asset($adminFavicon) }}">
         <link rel="shortcut icon" href="{{ asset($adminFavicon) }}">

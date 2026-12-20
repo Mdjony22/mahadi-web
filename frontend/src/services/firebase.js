@@ -63,11 +63,13 @@ export const initFirebaseMessaging = async (customConfig = null) => {
       // Handle foreground notifications
       messaging.onMessage((payload) => {
         console.log('[FCM] Received foreground message:', payload);
-        const title = payload.notification?.title || payload.data?.title || 'LAK44 Notice';
+        const dynSiteName = window.__INITIAL_DATA__?.settings?.site_name || 'Notice';
+        const dynSiteLogo = window.__INITIAL_DATA__?.settings?.site_logo || '/images/logo.png';
+        const title = payload.notification?.title || payload.data?.title || `${dynSiteName} Notice`;
         const options = {
           body: payload.notification?.body || payload.data?.body || '',
-          icon: payload.notification?.icon || payload.data?.icon || '/images/logo.png',
-          badge: '/images/logo.png',
+          icon: payload.notification?.icon || payload.data?.icon || dynSiteLogo,
+          badge: dynSiteLogo,
           data: {
             url: payload.webpush?.fcm_options?.link || payload.data?.click_action || payload.data?.link || '/'
           }

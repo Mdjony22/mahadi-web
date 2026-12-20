@@ -155,8 +155,8 @@ export default function GameLauncherModal() {
             <i className="fa-solid fa-arrow-left"></i>
             <span>{t('লবি', 'Lobby')}</span>
           </button>
-          <div className="viewport-game-title" id="viewportActiveGameTitle" title={gameViewport.title || 'Lak44 Game'}>
-            {gameViewport.title || 'Lak44 Game'}
+          <div className="viewport-game-title" id="viewportActiveGameTitle" title={gameViewport.title || 'Game'}>
+            {gameViewport.title || 'Game'}
           </div>
         </div>
 

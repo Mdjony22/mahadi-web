@@ -38,11 +38,12 @@ export default function EntryPopupModal() {
   };
 
   const handleImageClick = () => {
-    if (popupConfig.link) {
-      if (popupConfig.link.startsWith('http://') || popupConfig.link.startsWith('https://')) {
-        window.open(popupConfig.link, '_blank');
-      } else {
-        window.location.href = popupConfig.link;
+    const link = String(popupConfig.link || '').trim();
+    if (link) {
+      if (link.startsWith('http://') || link.startsWith('https://')) {
+        window.open(link, '_blank', 'noopener,noreferrer');
+      } else if (link.startsWith('/')) {
+        window.location.href = link;
       }
     }
     handleClose();
