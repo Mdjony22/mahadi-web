@@ -31,7 +31,7 @@ class FourModulesAuditAndFixTest extends TestCase
         return Admin::create([
             'name' => 'Super Admin',
             'username' => 'audit_admin_' . random_int(100, 999),
-            'email' => 'audit_admin_' . random_int(100, 999) . '@bkash77.com',
+            'email' => 'audit_admin_' . random_int(100, 999) . '@lak44.com',
             'password' => Hash::make('AdminSecret123!'),
             'role' => 'superadmin',
             'user_type' => 'admin',
@@ -47,7 +47,7 @@ class FourModulesAuditAndFixTest extends TestCase
             'name' => 'Test Player',
             'username' => 'p_audit_' . random_int(1000, 9999),
             'phone' => $phone,
-            'email' => 'p_audit_' . random_int(1000, 9999) . '@bkash77.com',
+            'email' => 'p_audit_' . random_int(1000, 9999) . '@lak44.com',
             'password' => Hash::make('PlayerSecret123!'),
             'status' => 'active',
             'is_active' => true,
@@ -142,12 +142,12 @@ class FourModulesAuditAndFixTest extends TestCase
     private function configureMhPayGateway(): void
     {
         Setting::set(MhPayConfig::KEY_BASE_URL, self::MHPAY_BASE);
-        Setting::set(MhPayConfig::KEY_ORIGIN, 'https://bkash77.test');
+        Setting::set(MhPayConfig::KEY_ORIGIN, 'https://lak44.test');
         MhPayConfig::storeSecret(MhPayConfig::KEY_API_KEY, 'mhpay_branch_test_key_001');
         Setting::set(MhPayConfig::KEY_DEPOSIT_MIN, '100');
         Setting::set(MhPayConfig::KEY_DEPOSIT_MAX, '50000');
         Setting::set('deposit_bonus_percentage', '0');
-        config(['app.url' => 'https://bkash77.test']);
+        config(['app.url' => 'https://lak44.test']);
     }
 
     public function test_auto_deposit_on_with_auto_withdraw_off_operates_independently(): void
@@ -169,7 +169,7 @@ class FourModulesAuditAndFixTest extends TestCase
             'auto_mode_controls' => '1',
             'auto_deposit_enabled' => '1',
             'base_url' => self::MHPAY_BASE,
-            'origin' => 'https://bkash77.test',
+            'origin' => 'https://lak44.test',
             'expiry_minutes' => 15,
             'deposit_min' => 100,
             'deposit_max' => 50000,
@@ -238,7 +238,7 @@ class FourModulesAuditAndFixTest extends TestCase
             'auto_mode_controls' => '1',
             'auto_withdraw_enabled' => '1',
             'base_url' => self::MHPAY_BASE,
-            'origin' => 'https://bkash77.test',
+            'origin' => 'https://lak44.test',
             'expiry_minutes' => 15,
             'deposit_min' => 100,
             'deposit_max' => 50000,
@@ -323,7 +323,7 @@ class FourModulesAuditAndFixTest extends TestCase
 
         // Unrelated settings update without Alerts checkboxes must NOT silently wipe Telegram setting
         $this->actingAs($admin, 'admin')->post(route('admin.settings.update'), [
-            'site_name' => 'Bkash77',
+            'site_name' => 'Lak44',
         ])->assertSessionHas('success');
 
         $this->assertTrue(TelegramService::isEnabled());
@@ -356,7 +356,7 @@ class FourModulesAuditAndFixTest extends TestCase
         Setting::set('sms_api_key', 'devbd_key_1');
         Setting::set('bulksmsbd_api_endpoint', 'https://isms.bulksmsbd.info/api/sendsms');
         Setting::set('bulksmsbd_api_key', 'isms_key_2');
-        Setting::set('bulksmsbd_sender_id', 'BKASH77');
+        Setting::set('bulksmsbd_sender_id', 'LAK44');
         Setting::set('bulksmsbd_net_api_endpoint', 'http://bulksmsbd.net/api/smsapi');
         Setting::set('bulksmsbd_net_api_key', 'net_key_3');
         Setting::set('bulksmsbd_net_sender_id', '880961');

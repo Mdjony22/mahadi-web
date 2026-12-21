@@ -146,12 +146,19 @@ class FirebaseService
             return $token;
         }
 
+        $messagingScope = (string) config('services.firebase.messaging_scope', '');
+        $oauthTokenUrl = (string) config('services.firebase.oauth_token_url', '');
+        if ($messagingScope === '' || $oauthTokenUrl === '') {
+            Log::warning('FCM: Firebase OAuth endpoints are not configured in services.firebase.');
+            return null;
+        }
+
         $now = time();
         $header = ['alg' => 'RS256', 'typ' => 'JWT'];
         $claimSet = [
             'iss' => $sa['client_email'],
-            'scope' => 'https://www.googleapis.com/auth/firebase.messaging',
-            'aud' => 'https://oauth2.googleapis.com/token',
+            'scope' => $messagingScope,
+            'aud' => $oauthTokenUrl,
             'exp' => $now + 3600,
             'iat' => $now,
         ];
@@ -171,7 +178,7 @@ class FirebaseService
             $response = Http::asForm()
                 ->timeout(6)
                 ->connectTimeout(3)
-                ->post('https://oauth2.googleapis.com/token', [
+                ->post($oauthTokenUrl, [
                     'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
                     'assertion' => $jwt,
                 ]);
@@ -267,7 +274,13 @@ class FirebaseService
             $stats['failure'] = count($validTokens);
             return $stats;
         }
-        $url = "https://fcm.googleapis.com/v1/projects/{$projectId}/messages:send";
+        $fcmSendBaseUrl = rtrim((string) config('services.firebase.fcm_send_base_url', ''), '/');
+        if ($fcmSendBaseUrl === '') {
+            $stats['errors'][] = 'Firebase FCM send base URL is not configured.';
+            $stats['failure'] = count($validTokens);
+            return $stats;
+        }
+        $url = "{$fcmSendBaseUrl}/projects/{$projectId}/messages:send";
 
         $defaultIcon = asset('/images/logo.png');
         $resolvedIcon = $icon ? (str_starts_with($icon, 'http') ? $icon : asset($icon)) : $defaultIcon;

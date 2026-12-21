@@ -1278,16 +1278,16 @@ class AdminController extends Controller
         }
 
         // Validate and handle DevBD SMS Gateway Settings (Gateway 1)
-        $smsEndpointInput = trim((string) $request->input('sms_api_endpoint', 'https://devbd.my.id/sms.php'));
+        $smsEndpointInput = trim((string) $request->input('sms_api_endpoint', config('services.sms.endpoint', '')));
         if (!empty($smsEndpointInput)) {
             if (!filter_var($smsEndpointInput, FILTER_VALIDATE_URL) || !str_starts_with(strtolower($smsEndpointInput), 'https://')) {
                 return redirect()->back()
                     ->withInput()
-                    ->with('error', 'Invalid DevBD SMS API Endpoint. It must be a valid HTTPS URL (e.g. https://devbd.my.id/sms.php).');
+                    ->with('error', 'Invalid Gateway 1 SMS API Endpoint. It must be a valid HTTPS URL.');
             }
             Setting::set('sms_api_endpoint', $smsEndpointInput);
         } else {
-            Setting::set('sms_api_endpoint', 'https://devbd.my.id/sms.php');
+            Setting::set('sms_api_endpoint', (string) config('services.sms.endpoint', ''));
         }
 
         $smsApiKeyInput = trim((string) $request->input('sms_api_key', ''));
@@ -1296,16 +1296,16 @@ class AdminController extends Controller
         }
 
         // Validate and handle BulkSMSBD Gateway Settings (Gateway 2)
-        $bulkEndpointInput = trim((string) $request->input('bulksmsbd_api_endpoint', 'https://isms.bulksmsbd.info/api/sendsms'));
+        $bulkEndpointInput = trim((string) $request->input('bulksmsbd_api_endpoint', config('services.sms.bulksmsbd_endpoint', '')));
         if (!empty($bulkEndpointInput)) {
             if (!filter_var($bulkEndpointInput, FILTER_VALIDATE_URL) || !str_starts_with(strtolower($bulkEndpointInput), 'https://')) {
                 return redirect()->back()
                     ->withInput()
-                    ->with('error', 'Invalid BulkSMSBD API Endpoint. It must be a valid HTTPS URL (e.g. https://isms.bulksmsbd.info/api/sendsms).');
+                    ->with('error', 'Invalid Gateway 2 SMS API Endpoint. It must be a valid HTTPS URL.');
             }
             Setting::set('bulksmsbd_api_endpoint', $bulkEndpointInput);
         } else {
-            Setting::set('bulksmsbd_api_endpoint', 'https://isms.bulksmsbd.info/api/sendsms');
+            Setting::set('bulksmsbd_api_endpoint', (string) config('services.sms.bulksmsbd_endpoint', ''));
         }
 
         $bulkApiKeyInput = trim((string) $request->input('bulksmsbd_api_key', ''));
@@ -1323,16 +1323,16 @@ class AdminController extends Controller
         }
 
         // Validate and handle BulkSMSBD Net Gateway Settings (Gateway 3)
-        $bulkNetEndpointInput = trim((string) $request->input('bulksmsbd_net_api_endpoint', 'http://bulksmsbd.net/api/smsapi'));
+        $bulkNetEndpointInput = trim((string) $request->input('bulksmsbd_net_api_endpoint', config('services.sms.bulksmsbd_net_endpoint', '')));
         if (!empty($bulkNetEndpointInput)) {
             if (!filter_var($bulkNetEndpointInput, FILTER_VALIDATE_URL) || (!str_starts_with(strtolower($bulkNetEndpointInput), 'http://') && !str_starts_with(strtolower($bulkNetEndpointInput), 'https://'))) {
                 return redirect()->back()
                     ->withInput()
-                    ->with('error', 'Invalid BulkSMSBD Net API Endpoint. It must be a valid HTTP or HTTPS URL (e.g. http://bulksmsbd.net/api/smsapi).');
+                    ->with('error', 'Invalid Gateway 3 SMS API Endpoint. It must be a valid HTTP or HTTPS URL.');
             }
             Setting::set('bulksmsbd_net_api_endpoint', $bulkNetEndpointInput);
         } else {
-            Setting::set('bulksmsbd_net_api_endpoint', 'http://bulksmsbd.net/api/smsapi');
+            Setting::set('bulksmsbd_net_api_endpoint', (string) config('services.sms.bulksmsbd_net_endpoint', ''));
         }
 
         $bulkNetApiKeyInput = trim((string) $request->input('bulksmsbd_net_api_key', ''));
@@ -1341,7 +1341,7 @@ class AdminController extends Controller
         }
 
         if ($request->has('bulksmsbd_net_sender_id')) {
-            Setting::set('bulksmsbd_net_sender_id', trim((string) $request->input('bulksmsbd_net_sender_id', '880961')));
+            Setting::set('bulksmsbd_net_sender_id', trim((string) $request->input('bulksmsbd_net_sender_id', (string) config('services.sms.bulksmsbd_net_sender_id', ''))));
         }
 
         if ($request->has('bulksmsbd_net_type')) {
@@ -1465,7 +1465,7 @@ class AdminController extends Controller
         }
 
         // Always invalidate cache when settings change
-        \Illuminate\Support\Facades\Cache::forget('bkash77_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
 
         if ($request->filled('register_bonus_amount')) {
             \App\Models\Bonus::updateOrCreate(
@@ -1517,7 +1517,7 @@ class AdminController extends Controller
             Setting::set('site_favicon', $fav);
         }
 
-        \Illuminate\Support\Facades\Cache::forget('bkash77_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
 
         $tab = trim((string) $request->input('active_tab', ''));
         $allowedTabs = ['branding', 'theme', 'apps', 'commissions', 'deposit', 'bonuses', 'alerts', 'sms', 'maintenance'];
@@ -1544,7 +1544,7 @@ class AdminController extends Controller
         } else {
             Setting::set('pause_notification_enabled', '0');
         }
-        \Illuminate\Support\Facades\Cache::forget('bkash77_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
 
         $msg = $status === 'paused' 
             ? 'নোটিফিকেশন সফলভাবে স্থগিত (Paused) করা হয়েছে।' 

@@ -619,6 +619,16 @@ class ProfileController extends Controller
                 $playerLocked->save();
                 $newMainBal = (float)$playerLocked->balance;
 
+                if (\Illuminate\Support\Facades\Schema::hasTable('wallets')) {
+                    $walletLocked = Wallet::where('user_id', $playerLocked->id)->lockForUpdate()->first();
+                    if ($walletLocked) {
+                        $walletLocked->balance = round((float) $walletLocked->balance + $voucherAmount, 2);
+                        $walletLocked->non_withdrawable_balance = round((float) ($walletLocked->non_withdrawable_balance ?? 0) + $voucherAmount, 2);
+                        $walletLocked->required_turnover = $walletLocked->non_withdrawable_balance;
+                        $walletLocked->save();
+                    }
+                }
+
                 // F. Record Voucher Claim
                 VoucherClaim::create([
                     'voucher_id' => $voucher->id,
@@ -628,10 +638,10 @@ class ProfileController extends Controller
                     'ip_address' => $request->ip(),
                 ]);
 
-                // G. Increment voucher claims and de-activate if max limit reached
+                // G. Increment voucher claims and de-activate if max limit reached (0 or null means unlimited)
                 $voucher->increment('claims_count');
                 $voucher->refresh();
-                if ($voucher->max_claims <= 1 || $voucher->isLimitReached()) {
+                if ((int) $voucher->max_claims === 1 || $voucher->isLimitReached()) {
                     $voucher->is_redeemed = true;
                     $voucher->is_active = false;
                 }

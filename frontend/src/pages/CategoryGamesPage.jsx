@@ -547,7 +547,7 @@ export default function CategoryGamesPage({ defaultCategory }) {
                       })}
                     >
                       <div className="game-name">{game.name}</div>
-                      <div className="game-provider-tag">{selectedProvider?.name || game.brand_id || 'Bkash77'}</div>
+                      <div className="game-provider-tag">{selectedProvider?.name || game.brand_id || 'Lak44'}</div>
                     </div>
                   </div>
                 );

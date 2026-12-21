@@ -316,6 +316,8 @@ class ReferralCommissionService
             throw new \InvalidArgumentException('টাকা স্থানান্তরের পরিমাণ শূন্য বা তার কম হতে পারে না।');
         }
 
+        $amount = round($amount, 2);
+
         if ($amount < $minLimit) {
             throw new \InvalidArgumentException("নূন্যতম স্থানান্তরের পরিমাণ ৳" . number_format($minLimit, 2));
         }

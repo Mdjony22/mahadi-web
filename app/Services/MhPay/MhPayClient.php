@@ -50,9 +50,23 @@ class MhPayClient
     public function selectGateway(string $checkoutUrl, string $trackingUuid, string $gatewayCode, string $channelType): array
     {
         $parts = parse_url($checkoutUrl);
+        $fallbackOrigin = rtrim((string) config('services.mhpay.checkout_origin', ''), '/');
         $origin = (!empty($parts['scheme']) && !empty($parts['host']))
             ? $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '')
-            : 'https://pay.mhpaybd.com';
+            : $fallbackOrigin;
+
+        if ($origin === '') {
+            return [
+                'ok' => false,
+                'http' => null,
+                'body' => [],
+                'data' => [],
+                'error_code' => 'CHECKOUT_ORIGIN_MISSING',
+                'message' => 'Payment checkout origin is not configured.',
+                'network_error' => false,
+                'not_sent' => true,
+            ];
+        }
 
         $url = $origin . '/api/v1/checkout/session/' . rawurlencode($trackingUuid) . '/select-gateway';
         $payload = [

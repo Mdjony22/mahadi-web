@@ -23,9 +23,9 @@ use Illuminate\Support\Str;
 
 class SoftApiService
 {
-    const DEFAULT_API_URL = 'https://world-casino-api.com/api/v1';
+    const DEFAULT_API_URL = '';
     const DEFAULT_CURRENCY = 'BDT';
-    const DEFAULT_HOME_URL = 'https://lak44.com/';
+    const DEFAULT_HOME_URL = '';
 
     /**
      * Fallback provider credentials from .env (never hard-code secrets in source).
@@ -94,14 +94,15 @@ class SoftApiService
      */
     public static function getConfig(): array
     {
+        $defaultHomeUrl = (string) (config('services.softapi.home_url') ?: config('app.url', self::DEFAULT_HOME_URL));
         $homeUrl = self::resolvePublicUrl(
-            Setting::get('game_provider_home_url', self::DEFAULT_HOME_URL),
+            Setting::get('game_provider_home_url', $defaultHomeUrl),
             app()->runningInConsole() ? null : request(),
             '/'
         );
 
         return [
-            'api_url'     => Setting::get('game_provider_api_url', self::DEFAULT_API_URL),
+            'api_url'     => Setting::get('game_provider_api_url', (string) config('services.softapi.api_url', self::DEFAULT_API_URL)),
             'api_token'   => (Setting::get('game_provider_api_token') ?: self::defaultToken()),
             'api_secret'  => (Setting::get('game_provider_api_secret') ?: self::defaultSecret()),
             'currency'    => Setting::get('game_provider_currency', self::DEFAULT_CURRENCY),
@@ -356,7 +357,7 @@ class SoftApiService
 
         // 8b. Mock Mode Check (Offline / Automated Testing)
         if (!empty($config['mock_mode'])) {
-            $mockUrl = "https://mock.gameprovider.com/launcher?game={$gameUid}&token=" . md5($refId);
+            $mockUrl = rtrim((string) config('app.url', ''), '/') . "/mock-game/launcher?game={$gameUid}&token=" . md5($refId);
             self::logLaunchAttempt($game, $player, 'success', $refId, "Mock Launch URL generated for Game {$game->name} ({$gameUid})", $mockUrl);
 
             return [
@@ -462,7 +463,7 @@ class SoftApiService
         }
 
         if (!empty($config['mock_mode'])) {
-            $mockUrl = "https://mock.gameprovider.com/demo?game={$gameUid}&token=" . md5($refId ?: uniqid('', true));
+            $mockUrl = rtrim((string) config('app.url', ''), '/') . "/mock-game/demo?game={$gameUid}&token=" . md5($refId ?: uniqid('', true));
             if ($player) {
                 self::logLaunchAttempt($game, $player, 'success', $refId, "Mock Demo URL generated for {$game->name}", $mockUrl);
             }
@@ -797,7 +798,7 @@ class SoftApiService
             $syncedCount++;
         }
 
-        Cache::forget('bkash77_public_catalog_bootstrap_v2');
+        Cache::forget('lak44_public_catalog_bootstrap_v2');
 
         return ['success' => true, 'synced' => $syncedCount, 'message' => "Successfully synchronized {$syncedCount} game providers."];
     }
@@ -1103,7 +1104,7 @@ class SoftApiService
         // Deactivate any dummy games that have no game_code / game_uid
         Game::whereNull('game_code')->orWhere('game_code', '')->update(['is_active' => false]);
 
-        Cache::forget('bkash77_public_catalog_bootstrap_v2');
+        Cache::forget('lak44_public_catalog_bootstrap_v2');
 
         return [
             'success' => true,
@@ -1324,6 +1325,11 @@ class SoftApiService
             }
         } elseif ($betAmount < 0) {
             $action = 'cancel';
+        }
+
+        if ($winAmount < 0) {
+            Log::warning("SoftAPI Callback Rejected: Negative win_amount={$winAmount} for Member={$memberAccount}, Serial={$serialNumber}");
+            return ['success' => false, 'message' => 'Invalid negative win amount', 'http_code' => 400];
         }
 
         Log::debug("SoftAPI Callback Received: Action={$action}, Member={$memberAccount}, Bet={$betAmount}, Win={$winAmount}, Serial={$serialNumber}");
@@ -1742,8 +1748,8 @@ class SoftApiService
 
                 // Calculate Net Balance Change per Ticket
                 if ($isBetPlacementAction) {
-                    // Bet Placement: deduct bet amount if not already deducted for this specific ticket
-                    $netChange = $ticketDeducted ? 0.00 : -$betAmount;
+                    // Bet Placement (or combined bet+win sent with action='bet'): include winAmount if present
+                    $netChange = $ticketDeducted ? $winAmount : ($winAmount - $betAmount);
                 } elseif ($isWinCreditAction) {
                     // Win / Cash Out: credit win amount. If bet was already deducted, do not subtract bet amount again.
                     $netChange = $ticketDeducted ? $winAmount : ($winAmount - $betAmount);
@@ -1755,8 +1761,8 @@ class SoftApiService
                     $netChange = $ticketDeducted ? $winAmount : ($winAmount - $betAmount);
                 }
 
-                // Check insufficient balance for negative net change
-                if ($netChange < 0 && $oldBalance < abs($netChange)) {
+                // Check insufficient balance for negative net change or un-deducted bet stake
+                if ((!$ticketDeducted && $betAmount > 0 && $oldBalance < $betAmount) || ($netChange < 0 && $oldBalance < abs($netChange))) {
                     $insufficientBalance = true;
                     $finalBalance = $oldBalance;
                     return;
@@ -1842,11 +1848,16 @@ class SoftApiService
                 // Create or Update BetRecord per Ticket (Global Betting History)
                 $targetBetRecord = null;
                 if ($existingBetRecord) {
-                    $existingBetRecord->update([
+                    $updateData = [
                         'win_amount' => $winAmount > 0 ? $winAmount : $existingBetRecord->win_amount,
                         'status' => $status,
                         'game_name' => $gameName ?: $existingBetRecord->game_name,
-                    ]);
+                    ];
+                    if ((float) $existingBetRecord->amount <= 0 && $betAmount > 0) {
+                        $updateData['amount'] = $betAmount;
+                        $updateData['turnover_amount'] = $betAmount;
+                    }
+                    $existingBetRecord->update($updateData);
                     $targetBetRecord = $existingBetRecord;
                 } else {
                     $targetBetRecord = BetRecord::create([

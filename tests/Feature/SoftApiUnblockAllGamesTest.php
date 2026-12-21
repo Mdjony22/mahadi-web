@@ -122,7 +122,7 @@ class SoftApiUnblockAllGamesTest extends TestCase
         $admin = Admin::create([
             'name' => 'Admin',
             'username' => 'api_admin_test',
-            'email' => 'api_admin_test@bkash77.com',
+            'email' => 'api_admin_test@lak44.com',
             'password' => Hash::make('AdminPass123!'),
             'role' => 'superadmin',
             'user_type' => 'admin',
@@ -168,9 +168,9 @@ class SoftApiUnblockAllGamesTest extends TestCase
         ]);
 
         // Legacy/misconfigured http://, bare domain, and localhost home URLs must normalize to public https://
-        foreach (['http://bkash77.com/', 'bkash77.com/lobby', 'http://127.0.0.1:8000', ''] as $homeUrlInput) {
+        foreach (['http://lak44.com/', 'lak44.com/lobby', 'http://127.0.0.1:8000', ''] as $homeUrlInput) {
             Setting::set('game_provider_home_url', $homeUrlInput);
-            config(['app.url' => 'http://bkash77.com']);
+            config(['app.url' => 'http://lak44.com']);
 
             Http::swap(new \Illuminate\Http\Client\Factory());
             Http::fake([

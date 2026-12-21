@@ -41,7 +41,7 @@ class AdminPaymentGatewayController extends Controller
             'autoWithdrawEnabled' => MhPayConfig::autoWithdrawEnabled(),
             'configured' => MhPayConfig::isConfigured(),
             'cfg' => [
-                'base_url' => Setting::get(MhPayConfig::KEY_BASE_URL, '') ?: MhPayConfig::DEFAULT_BASE_URL,
+                'base_url' => Setting::get(MhPayConfig::KEY_BASE_URL, '') ?: MhPayConfig::baseUrl(),
                 'origin' => Setting::get(MhPayConfig::KEY_ORIGIN, '') ?: config('app.url'),
                 'currency' => MhPayConfig::currency(),
                 'expiry' => MhPayConfig::expiryMinutes(),

@@ -109,10 +109,12 @@ class AgentController extends Controller
         $commissionBalance = $agentModel ? (float) $agentModel->commission_balance : ($user->wallet->agent_commission_balance ?? 0.0);
         $todayCommission = $this->calculateTodayCommission($user, $agent, $agentModel);
 
-        // Balance = Total Admin Balance + Deposit Balance
+        // Balance = Total Admin Balance + Deposit Balance (when admin_balance is null, balance already includes approved deposits)
         $totalDepositBalance = (float) AgentDeposit::where('agent_id', $agentId)->where('status', 'approved')->sum('amount');
         $adminBalance = (float) ($agentModel ? ($agentModel->admin_balance ?? $agentModel->balance) : ($user->wallet->agent_balance ?? 0.0));
-        $totalBalance = $adminBalance + $totalDepositBalance;
+        $totalBalance = $agentModel
+            ? ($agentModel->admin_balance !== null ? round((float) $agentModel->admin_balance + $totalDepositBalance, 2) : (float) $agentModel->balance)
+            : (float) ($user->wallet->agent_balance ?? 0.0);
 
         // Player-to-Agent request metrics
         $pendingRequests = PlayerAgentRequest::where('agent_id', $agentId)->where('status', 'pending')->count();
@@ -361,7 +363,9 @@ class AgentController extends Controller
 
         $totalDepositBalance = (float) AgentDeposit::where('agent_id', $agentId)->where('status', 'approved')->sum('amount');
         $adminBalance = (float) ($agentModel ? ($agentModel->admin_balance ?? $agentModel->balance) : ($user->wallet->agent_balance ?? 0.0));
-        $totalBalance = $adminBalance + $totalDepositBalance;
+        $totalBalance = $agentModel
+            ? ($agentModel->admin_balance !== null ? round((float) $agentModel->admin_balance + $totalDepositBalance, 2) : (float) $agentModel->balance)
+            : (float) ($user->wallet->agent_balance ?? 0.0);
 
         $pendingRequests = PlayerAgentRequest::where('agent_id', $agentId)->where('status', 'pending')->count();
         $receivedRequests = PlayerAgentRequest::where('agent_id', $agentId)->where('status', 'received')->count();
@@ -812,16 +816,16 @@ class AgentController extends Controller
 
         DB::beginTransaction();
         try {
-            // Determine Top-Up Commission Rate (Priority: Agent-Specific -> Global setting -> Default fallback)
-            $commRate = ($agentModel && (float) $agentModel->commission_rate > 0) 
-                ? (float) $agentModel->commission_rate 
-                : (($agentProfile && (float) $agentProfile->commission_rate > 0) ? (float) $agentProfile->commission_rate : null);
-            
-            if ($commRate === null || $commRate <= 0) {
+            // Determine Top-Up Commission Rate (Priority: Explicit Agent-Specific including 0% -> Global setting -> Default fallback)
+            $commRate = ($agentModel && $agentModel->commission_rate !== null)
+                ? max(0.0, (float) $agentModel->commission_rate)
+                : (($agentProfile && $agentProfile->commission_rate !== null) ? max(0.0, (float) $agentProfile->commission_rate) : null);
+
+            if ($commRate === null) {
                 $commRate = (float) Setting::get('agent_topup_commission_rate', Setting::get('agent_commission_rate', 5.0));
-            }
-            if ($commRate <= 0) {
-                $commRate = 5.0;
+                if ($commRate < 0) {
+                    $commRate = 5.0;
+                }
             }
 
             $commission = round(($amount * $commRate) / 100, 2);
@@ -1265,18 +1269,18 @@ class AgentController extends Controller
                 $agentProfile = $lockedAgent->profile ?? AgentProfile::where('agent_id', $lockedAgent->id)->first();
                 $agentUser = null;
 
-                $withdrawRate = ($lockedAgent->withdraw_commission_rate !== null && (float)$lockedAgent->withdraw_commission_rate > 0)
-                    ? (float)$lockedAgent->withdraw_commission_rate
-                    : (($agentProfile && (float)$agentProfile->withdraw_commission_rate > 0) ? (float)$agentProfile->withdraw_commission_rate : null);
+                $withdrawRate = ($lockedAgent->withdraw_commission_rate !== null)
+                    ? max(0.0, (float) $lockedAgent->withdraw_commission_rate)
+                    : (($agentProfile && $agentProfile->withdraw_commission_rate !== null) ? max(0.0, (float) $agentProfile->withdraw_commission_rate) : null);
 
-                if ($withdrawRate === null || $withdrawRate <= 0) {
+                if ($withdrawRate === null) {
                     $withdrawRate = (float) Setting::get('agent_withdraw_commission_rate', Setting::get('agent_commission_rate', 2.0));
-                }
-                if ($withdrawRate <= 0) {
-                    $withdrawRate = 2.0;
+                    if ($withdrawRate < 0) {
+                        $withdrawRate = 2.0;
+                    }
                 }
 
-                $commission = ($agentRequest->amount * $withdrawRate) / 100;
+                $commission = round(($agentRequest->amount * $withdrawRate) / 100, 2);
 
                 // 1. Credit Agent Main Balance with processed amount
                 $lockedAgent->balance += $agentRequest->amount;

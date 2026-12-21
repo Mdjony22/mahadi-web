@@ -94,8 +94,8 @@
                 @csrf
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">SoftAPI Base URL</label>
-                        <input type="url" name="api_url" value="{{ $apiConfig['api_url'] }}" required placeholder="https://world-casino-api.com/api/v1" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">Provider API Base URL</label>
+                        <input type="url" name="api_url" value="{{ $apiConfig['api_url'] }}" required placeholder="https://..." class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
                         <span class="text-[10px] text-gray-400 mt-0.5 block">Endpoint for game launch, providers, games, and demo</span>
                     </div>
 

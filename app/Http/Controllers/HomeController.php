@@ -379,17 +379,16 @@ class HomeController extends Controller
 
         $localApkPaths = [
             public_path('downloads/app.apk'),
-            public_path('downloads/bkash77.apk'),
-            public_path('apk/bkash77-user.apk'),
-            public_path('bkash77.apk'),
-            public_path('app.apk'),
             public_path('downloads/lak44.apk'),
+            public_path('apk/lak44-user.apk'),
             public_path('lak44.apk'),
+            public_path('app.apk'),
         ];
 
         foreach ($localApkPaths as $path) {
             if (file_exists($path)) {
-                return response()->download($path, 'bkash77-app.apk', [
+                $apkSlug = \Illuminate\Support\Str::slug((string) (\App\Models\Setting::get('site_name') ?: config('app.name', 'lak44'))) ?: 'lak44';
+                return response()->download($path, $apkSlug . '-app.apk', [
                     'Content-Type' => 'application/vnd.android.package-archive',
                 ]);
             }

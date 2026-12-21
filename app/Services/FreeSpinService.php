@@ -76,7 +76,9 @@ class FreeSpinService
             if (\Illuminate\Support\Facades\Schema::hasColumn('transactions', 'player_id')) {
                 $q->orWhere('player_id', $player->id);
             }
-        })->whereIn('type', ['deposit', 'gateway_deposit', 'agent_deposit', 'agent_credit', 'topup'])->exists();
+        })->whereIn('type', ['deposit', 'gateway_deposit', 'agent_deposit', 'agent_credit', 'topup'])
+          ->whereIn('status', ['approved', 'completed', 'success'])
+          ->exists();
 
         return $hasDepositTransaction;
     }

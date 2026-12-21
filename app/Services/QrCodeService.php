@@ -39,10 +39,15 @@ class QrCodeService
             // Fallback gracefully if BaconQrCode encounters an issue
         }
 
-        $encodedData = rawurlencode($data);
-        return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {$size} {$size}\" width=\"{$size}\" height=\"{$size}\">
-            <image href=\"https://api.qrserver.com/v1/create-qr-code/?size={$size}x{$size}&data={$encodedData}&margin=1\" x=\"0\" y=\"0\" width=\"{$size}\" height=\"{$size}\" />
+        $fallbackBase = rtrim((string) config('services.qr.fallback_url', ''), '/');
+        if ($fallbackBase !== '') {
+            $encodedData = rawurlencode($data);
+            return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {$size} {$size}\" width=\"{$size}\" height=\"{$size}\">
+            <image href=\"{$fallbackBase}/?size={$size}x{$size}&data={$encodedData}&margin=1\" x=\"0\" y=\"0\" width=\"{$size}\" height=\"{$size}\" />
         </svg>";
+        }
+
+        return "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {$size} {$size}\" width=\"{$size}\" height=\"{$size}\"></svg>";
     }
 
     /**
@@ -59,8 +64,13 @@ class QrCodeService
             return 'data:image/svg+xml;base64,' . base64_encode($svg);
         }
 
-        $encoded = rawurlencode($data);
-        return "https://api.qrserver.com/v1/create-qr-code/?size={$size}x{$size}&data={$encoded}&margin=2";
+        $fallbackBase = rtrim((string) config('services.qr.fallback_url', ''), '/');
+        if ($fallbackBase !== '') {
+            $encoded = rawurlencode($data);
+            return "{$fallbackBase}/?size={$size}x{$size}&data={$encoded}&margin=2";
+        }
+
+        return '';
     }
 }
 

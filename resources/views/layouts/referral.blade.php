@@ -382,19 +382,24 @@
             </div>
         </div>
     </div>
+@php
+    $tawkWidgetUrl = \App\Models\Setting::get('tawk_widget_url', config('services.tawk.widget_url', ''));
+@endphp
+@if(!empty($tawkWidgetUrl))
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
-s1.src='https://embed.tawk.to/6b092283efcd9e3d011c0f8c/default';
+s1.src=@json($tawkWidgetUrl);
 s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+@endif
     <!-- Global Helpers: Copy to Clipboard & Share -->
     <script>
         function copyToClipboard(text, successMsg = 'সফলভাবে কপি হয়েছে!') {

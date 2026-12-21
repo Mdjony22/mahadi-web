@@ -86,10 +86,11 @@ class PlayerApiController extends Controller
      */
     public static function getPublicCatalogBootstrap()
     {
-        return Cache::remember('bkash77_public_catalog_bootstrap_v2', 180, function () {
-            // Site Settings
+        return Cache::remember('lak44_public_catalog_bootstrap_v2', 180, function () {
+            // Site Settings (DB Setting overrides .env APP_NAME)
+            $siteName = Setting::get('site_name') ?: config('app.name', 'Lak44');
             $siteSettings = [
-                'site_name' => Setting::get('site_name', 'Bkash77'),
+                'site_name' => $siteName,
                 'site_logo' => Setting::get('site_logo') ?: '/images/logo.png',
                 'site_favicon' => Setting::get('favicon') ?: Setting::get('site_favicon') ?: '/favicon.ico',
                 'theme_primary' => Setting::get('theme_primary_color', '#ffd700'),
@@ -103,8 +104,8 @@ class PlayerApiController extends Controller
                 'theme_default_mode' => Setting::get('theme_default_mode', 'default'),
                 'live_support_url' => Setting::get('live_support_url', 'https://t.me/your_live_support_link'),
                 'app_download_url' => Setting::get('app_download_url', '#'),
-                'company_title_bn' => Setting::get('company_title_bn', 'Bkash77 - বিশ্বমানের অনলাইন গেমিং প্ল্যাটফর্ম'),
-                'company_title_en' => Setting::get('company_title_en', 'Bkash77 - World-Class Online Gaming Platform'),
+                'company_title_bn' => Setting::get('company_title_bn', $siteName . ' - বিশ্বমানের অনলাইন গেমিং প্ল্যাটফর্ম'),
+                'company_title_en' => Setting::get('company_title_en', $siteName . ' - World-Class Online Gaming Platform'),
                 'company_desc_bn' => Setting::get('company_desc_bn', ''),
                 'company_desc_en' => Setting::get('company_desc_en', ''),
                 'registration_sms_verification_enabled' => Setting::get('registration_sms_verification_enabled', '0') === '1',
@@ -158,7 +159,7 @@ class PlayerApiController extends Controller
                 ->get()
                 ->each(function ($cat) {
                     if (!empty($cat->icon)) {
-                        $cat->icon = \App\Support\IconSanitizer::sanitize($cat->icon);
+                        $cat->icon = \App\Support\IconSanitizer::clean($cat->icon);
                     }
                 });
 
@@ -502,8 +503,8 @@ class PlayerApiController extends Controller
             ],
             'vip_cashback' => $playerModel ? app(VipCashbackService::class)->getPlayerSummary($playerModel) : null,
             'support' => [
-                'telegram_link' => Setting::get('telegram_support_link', Setting::get('live_support_url', 'https://t.me/bkash77_support')),
-                'live_support_url' => Setting::get('live_support_url', 'https://t.me/bkash77_support'),
+                'telegram_link' => Setting::get('telegram_support_link', Setting::get('live_support_url', 'https://t.me/lak44_support')),
+                'live_support_url' => Setting::get('live_support_url', 'https://t.me/lak44_support'),
             ],
             'transactions' => $transactions,
             'bet_records' => $betRecords,
@@ -644,9 +645,22 @@ class PlayerApiController extends Controller
             'payment_screenshot' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
-        $method = DepositMethod::findOrFail($request->deposit_method_id);
+        $method = DepositMethod::where('id', $request->deposit_method_id)->where('is_active', true)->first();
+        if (!$method) {
+            return response()->json(['success' => false, 'message' => \App\Support\PlayerLang::pick('নির্বাচিত পেমেন্ট মেথডটি সক্রিয় নয়।', 'Selected payment method is not available.')], 422);
+        }
         if ((int) $method->id === \App\Services\MhPay\AutoPaymentService::gatewayDepositMethodId()) {
             return response()->json(['success' => false, 'message' => 'This payment method cannot be used for manual deposits.'], 422);
+        }
+        $amount = round((float) $request->amount, 2);
+        if ($amount < (float) $method->min_amount || $amount > (float) $method->max_amount) {
+            return response()->json([
+                'success' => false,
+                'message' => \App\Support\PlayerLang::pick(
+                    "পরিমাণ ৳{$method->min_amount} থেকে ৳{$method->max_amount}-এর মধ্যে হতে হবে।",
+                    "Amount must be between ৳{$method->min_amount} and ৳{$method->max_amount}."
+                ),
+            ], 422);
         }
         $senderNumber = $request->filled('sender_number') ? trim($request->sender_number) : ($user->phone ?? null);
 
@@ -666,8 +680,8 @@ class PlayerApiController extends Controller
             }
         }
 
-        $chargeAmount = ($request->amount * ($method->charge_percentage / 100)) + $method->charge_fixed;
-        $payableAmount = $request->amount + $chargeAmount;
+        $chargeAmount = round(($amount * ($method->charge_percentage / 100)) + $method->charge_fixed, 2);
+        $payableAmount = round($amount + $chargeAmount, 2);
 
         $screenshotPath = null;
         if ($request->hasFile('payment_screenshot')) {
@@ -692,7 +706,7 @@ class PlayerApiController extends Controller
             'player_id' => $playerModel ? $playerModel->id : null,
             'deposit_method_id' => $method->id,
             'source' => $source,
-            'amount' => $request->amount,
+            'amount' => $amount,
             'charge_amount' => $chargeAmount,
             'payable_amount' => $payableAmount,
             'sender_number' => $senderNumber,
@@ -711,7 +725,7 @@ class PlayerApiController extends Controller
         Notification::create([
             'user_id' => $user->id,
             'title' => 'Deposit Request Submitted',
-            'message' => "Deposit request of ৳{$request->amount} via {$method->name} (TrxID: {$deposit->transaction_id}) received. Review in progress.",
+            'message' => "Deposit request of ৳{$amount} via {$method->name} (TrxID: {$deposit->transaction_id}) received. Review in progress.",
             'type' => 'deposit',
         ]);
 
@@ -855,12 +869,13 @@ class PlayerApiController extends Controller
             // Unknown/inactive methods previously skipped min/max limits and charges
             return response()->json(['success' => false, 'message' => \App\Support\PlayerLang::pick('নির্বাচিত পেমেন্ট মেথডটি সক্রিয় নয়।', 'The selected payment method is not available.')], 422);
         }
-        if ($request->amount < $method->min_amount || $request->amount > $method->max_amount) {
+        $amount = round((float) $request->amount, 2);
+        if ($amount < $method->min_amount || $amount > $method->max_amount) {
             return response()->json(['success' => false, 'message' => "Amount must be between ৳{$method->min_amount} and ৳{$method->max_amount}."], 422);
         }
-        $charge = ($request->amount * ($method->charge_percentage / 100)) + $method->charge_fixed;
+        $charge = round(($amount * ($method->charge_percentage / 100)) + $method->charge_fixed, 2);
 
-        $netAmount = max(0, $request->amount - $charge);
+        $netAmount = round(max(0, $amount - $charge), 2);
 
         $player = Player::where('username', $user->username)->first() ?? $user;
         $withdrawable = method_exists($player, 'getWithdrawableBalance') ? $player->getWithdrawableBalance() : (float)$player->balance;
@@ -896,7 +911,7 @@ class PlayerApiController extends Controller
                 'player_id' => $playerLocked->id,
                 'payment_method' => $request->payment_method,
                 'account_number' => $request->account_number,
-                'amount' => $request->amount,
+                'amount' => $amount,
                 'charge' => $charge,
                 'net_amount' => $netAmount,
                 'status' => 'pending',
@@ -910,7 +925,7 @@ class PlayerApiController extends Controller
                 'user_id' => $user->id,
                 'player_id' => $playerModel ? $playerModel->id : null,
                 'type' => 'withdrawal',
-                'amount' => $request->amount,
+                'amount' => $amount,
                 'balance_after' => $newBalance,
                 'description' => "Withdrawal request via {$request->payment_method} to {$request->account_number}",
                 'reference_id' => 'WD-' . $withdrawReq->id,
@@ -1237,7 +1252,7 @@ class PlayerApiController extends Controller
                 'success' => true,
                 'message' => $bonusAmountToCredit > 0
                     ? 'Account registered successfully! Welcome bonus credited to your account.'
-                    : 'Account registered successfully! Welcome to Bkash77.',
+                    : 'Account registered successfully! Welcome to ' . (Setting::get('site_name') ?: config('app.name', 'Lak44')) . '.',
                 'user' => [
                     'id' => $player->id,
                     'player_id' => $player->player_id,

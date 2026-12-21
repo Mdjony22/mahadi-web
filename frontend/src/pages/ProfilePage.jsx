@@ -1011,7 +1011,7 @@ export default function ProfilePage() {
 
           {/* 8. Live Support */}
           <a
-            href={support.live_support_url || 'https://t.me/bkash77_support'}
+            href={support.live_support_url || 'https://t.me/lak44_support'}
             target="_blank"
             rel="noreferrer"
             className="profile-action-tile"
@@ -1028,7 +1028,7 @@ export default function ProfilePage() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' }}>
           {/* 9. Telegram Support */}
           <a
-            href={support.telegram_link || support.live_support_url || 'https://t.me/bkash77_support'}
+            href={support.telegram_link || support.live_support_url || 'https://t.me/lak44_support'}
             target="_blank"
             rel="noreferrer"
             className="profile-action-tile"

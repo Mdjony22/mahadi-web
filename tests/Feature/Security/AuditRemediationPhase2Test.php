@@ -164,6 +164,10 @@ class AuditRemediationPhase2Test extends TestCase
         $this->assertStringNotContainsString('onmouseover', $icon);
         $this->assertStringNotContainsString('onerror', $icon);
         $this->assertStringNotContainsString('<script', $icon);
+
+        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        $init = $this->getJson('/api/player/init');
+        $init->assertOk();
     }
 
     /* CQ-08: withdraw requires an active method */

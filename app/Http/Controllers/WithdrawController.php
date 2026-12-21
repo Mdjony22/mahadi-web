@@ -38,6 +38,10 @@ class WithdrawController extends Controller
             return redirect()->route('login');
         }
 
+        if (($player->status ?? 'active') !== 'active' || !($player->is_active ?? true)) {
+            return redirect()->back()->with('error', 'আপনার অ্যাকাউন্টটি বর্তমানে নিষ্ক্রিয় বা স্থগিত। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।');
+        }
+
         $user = $player;
         $methods = WithdrawMethod::where('is_active', true)->get();
         $withdrawals = WithdrawalRequest::where('player_id', $player->id)->latest()->paginate(10);
@@ -59,6 +63,10 @@ class WithdrawController extends Controller
         $player = $this->resolvePlayer();
         if (!$player) {
             return redirect()->route('login');
+        }
+
+        if (($player->status ?? 'active') !== 'active' || !($player->is_active ?? true)) {
+            return redirect()->back()->with('error', 'আপনার অ্যাকাউন্টটি বর্তমানে নিষ্ক্রিয় বা স্থগিত। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।');
         }
 
         // Automatic withdrawal mode active: manual withdrawal requests are not accepted
@@ -97,15 +105,19 @@ class WithdrawController extends Controller
             // Unknown/inactive methods previously skipped min/max limits and charges
             return redirect()->back()->withInput()->with('error', 'নির্বাচিত পেমেন্ট মেথডটি সক্রিয় নয়। (Selected payment method is not available.)');
         }
-        if ($request->amount < $method->min_amount || $request->amount > $method->max_amount) {
+        $amount = round((float) $request->amount, 2);
+        if ($amount < $method->min_amount || $amount > $method->max_amount) {
             return redirect()->back()->with('error', "Amount must be between {$method->min_amount} and {$method->max_amount}.");
         }
-        $charge = ($request->amount * ($method->charge_percentage / 100)) + $method->charge_fixed;
+        $charge = round(($amount * ($method->charge_percentage / 100)) + $method->charge_fixed, 2);
 
-        $netAmount = max(0, $request->amount - $charge);
+        $netAmount = round(max(0, $amount - $charge), 2);
+        if ($netAmount <= 0) {
+            return redirect()->back()->withInput()->with('error', 'উইথড্রয়ালের পরিমাণ চার্জের চেয়ে বেশি হতে হবে। (Withdrawal amount must exceed the processing fee.)');
+        }
 
         $withdrawable = $player->getWithdrawableBalance();
-        if ((float)$request->amount > $withdrawable) {
+        if ($amount > $withdrawable) {
             $nonWithdrawable = (float)($player->non_withdrawable_balance ?? 0.00);
             return redirect()->back()->with('error', "উইথড্র করার জন্য আপনার উপলব্ধ ব্যালেন্স ৳" . number_format($withdrawable, 2) . "। নন-উইথড্রয়েবল ফান্ড: ৳" . number_format($nonWithdrawable, 2));
         }
@@ -115,16 +127,16 @@ class WithdrawController extends Controller
             $playerLocked = Player::where('id', $player->id)->lockForUpdate()->firstOrFail();
 
             $lockedWithdrawable = $playerLocked->getWithdrawableBalance();
-            if ((float)$request->amount > $lockedWithdrawable) {
+            if ($amount > $lockedWithdrawable) {
                 DB::rollBack();
                 return redirect()->back()->with('error', "উইথড্র করার জন্য আপনার উপলব্ধ ব্যালেন্স ৳" . number_format($lockedWithdrawable, 2) . "।");
             }
 
             // Deduct balance directly from Player account
-            $newBalance = max(0, round((float)$playerLocked->balance - (float)$request->amount, 2));
+            $newBalance = max(0, round((float)$playerLocked->balance - $amount, 2));
             $playerLocked->balance = $newBalance;
-            $playerLocked->total_withdrawn = round(((float)$playerLocked->total_withdrawn) + (float)$request->amount, 2);
-            $playerLocked->deductBetWin((float)$request->amount);
+            $playerLocked->total_withdrawn = round(((float)$playerLocked->total_withdrawn) + $amount, 2);
+            $playerLocked->deductBetWin($amount);
             $playerLocked->non_withdrawable_balance = $playerLocked->getNonWithdrawableBalance();
             $playerLocked->save();
 
@@ -134,7 +146,7 @@ class WithdrawController extends Controller
                 'user_id' => $playerLocked->id,
                 'payment_method' => $request->payment_method,
                 'account_number' => $request->account_number,
-                'amount' => $request->amount,
+                'amount' => $amount,
                 'charge' => $charge,
                 'net_amount' => $netAmount,
                 'status' => 'pending',
@@ -149,7 +161,7 @@ class WithdrawController extends Controller
                 'player_id' => $playerLocked->id,
                 'user_id' => $playerLocked->id,
                 'type' => 'withdrawal',
-                'amount' => $request->amount,
+                'amount' => $amount,
                 'balance_after' => $newBalance,
                 'description' => "Withdrawal request via {$request->payment_method} to {$request->account_number}",
                 'reference_id' => 'WD-' . $withdrawReq->id,
@@ -160,7 +172,7 @@ class WithdrawController extends Controller
                 'player_id' => $playerLocked->id,
                 'user_id' => $playerLocked->id,
                 'title' => 'Withdrawal Submitted',
-                'message' => "Your withdrawal request of ৳{$request->amount} via {$request->payment_method} has been submitted for review.",
+                'message' => "Your withdrawal request of ৳{$amount} via {$request->payment_method} has been submitted for review.",
                 'type' => 'withdraw',
             ]);
 

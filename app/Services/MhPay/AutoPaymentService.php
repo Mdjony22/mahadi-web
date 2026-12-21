@@ -1000,6 +1000,20 @@ class AutoPaymentService
     /** POST /payment/withdraw/create (re-sent with the same idempotencyKey when the outcome was unknown). */
     public function submitPayout(int $txId): GatewayTransaction
     {
+        $lock = Cache::lock("mhpay_payout_submit_{$txId}", 30);
+        if (!$lock->get()) {
+            return GatewayTransaction::findOrFail($txId);
+        }
+
+        try {
+            return $this->performSubmitPayout($txId);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    private function performSubmitPayout(int $txId): GatewayTransaction
+    {
         $tx = GatewayTransaction::findOrFail($txId);
         if (!in_array($tx->status, [GatewayTransaction::STATUS_SUBMITTING, GatewayTransaction::STATUS_SUBMIT_UNKNOWN], true)) {
             return $tx;

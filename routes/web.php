@@ -183,7 +183,7 @@ $servePlayerSpa = function (\Illuminate\Http\Request $request) {
             ], $publicData);
 
             $jsonBootstrap = json_encode($bootstrapPayload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
-            $injectedScript = '<script id="bkash77-preboot">window.__INITIAL_DATA__ = ' . $jsonBootstrap . ';</script>';
+            $injectedScript = '<script id="lak44-preboot">window.__INITIAL_DATA__ = ' . $jsonBootstrap . ';</script>';
 
             // Dynamically apply site_name and favicon from Admin Settings across HTML title, meta tags, and JSON-LD
             $dynSiteName = e($publicData['settings']['site_name'] ?? 'Lak44');

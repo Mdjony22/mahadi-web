@@ -48,7 +48,7 @@ class SmsService
      */
     public static function getApiEndpoint(): string
     {
-        return (string) Setting::get('sms_api_endpoint', config('services.sms.endpoint', 'https://devbd.my.id/sms.php'));
+        return (string) Setting::get('sms_api_endpoint', (string) config('services.sms.endpoint', ''));
     }
 
     /**
@@ -56,7 +56,7 @@ class SmsService
      */
     public static function getBulksmsbdEndpoint(): string
     {
-        return (string) Setting::get('bulksmsbd_api_endpoint', config('services.sms.bulksmsbd_endpoint', 'https://isms.bulksmsbd.info/api/sendsms'));
+        return (string) Setting::get('bulksmsbd_api_endpoint', (string) config('services.sms.bulksmsbd_endpoint', ''));
     }
 
     /**
@@ -142,7 +142,7 @@ class SmsService
      */
     public static function getBulksmsbdNetEndpoint(): string
     {
-        return (string) Setting::get('bulksmsbd_net_api_endpoint', config('services.sms.bulksmsbd_net_endpoint', 'http://bulksmsbd.net/api/smsapi'));
+        return (string) Setting::get('bulksmsbd_net_api_endpoint', (string) config('services.sms.bulksmsbd_net_endpoint', ''));
     }
 
     /**
@@ -167,7 +167,7 @@ class SmsService
      */
     public static function getBulksmsbdBalanceEndpoint(): string
     {
-        return (string) Setting::get('bulksmsbd_balance_endpoint', config('services.sms.bulksmsbd_balance_endpoint', 'https://isms.bulksmsbd.info/api/checkbalance'));
+        return (string) Setting::get('bulksmsbd_balance_endpoint', (string) config('services.sms.bulksmsbd_balance_endpoint', ''));
     }
 
     /**
@@ -175,7 +175,7 @@ class SmsService
      */
     public static function getBulksmsbdNetBalanceEndpoint(): string
     {
-        return (string) Setting::get('bulksmsbd_net_balance_endpoint', config('services.sms.bulksmsbd_net_balance_endpoint', 'http://bulksmsbd.net/api/getBalanceApi'));
+        return (string) Setting::get('bulksmsbd_net_balance_endpoint', (string) config('services.sms.bulksmsbd_net_balance_endpoint', ''));
     }
 
     /**
@@ -244,7 +244,7 @@ class SmsService
             ];
         }
 
-        $appName = config('app.name', 'Bkash77');
+        $appName = Setting::get('site_name') ?: config('app.name', 'Lak44');
 
         $purposeText = match ($purpose) {
             'phone_verification' => 'Phone Number Verification',
@@ -455,7 +455,7 @@ class SmsService
             ];
         }
 
-        $appName = config('app.name', 'Bkash77');
+        $appName = Setting::get('site_name') ?: config('app.name', 'Lak44');
         $testCode = (string) rand(100000, 999999);
         $testMsg = "{$appName}: This is a test SMS message. Verification code: {$testCode}. Gateway test successful.";
 
@@ -930,7 +930,14 @@ class SmsService
             ];
         }
 
-        $url = config('services.sms.url') ?: 'http://api.greenweb.com.bd/api.php';
+        $url = (string) config('services.sms.url', '');
+        if ($url === '') {
+            return [
+                'success' => false,
+                'message' => 'SMS gateway endpoint URL not configured.',
+                'error' => 'Missing SMS URL',
+            ];
+        }
         $response = Http::connectTimeout(3)->timeout(6)->asForm()->post($url, [
             'token' => $token,
             'to' => $phone,

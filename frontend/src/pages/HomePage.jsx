@@ -52,7 +52,7 @@ const HeroSlider = React.memo(function HeroSlider({ sliders, t }) {
         ) : (
           <div className="slide active">
             <div className="banner-content banner-1">
-              <div className="banner-brand">Bkash77</div>
+              <div className="banner-brand">{initData?.settings?.site_name || 'Lak44'}</div>
               <div className="banner-title">{t('১০০% স্বাগতম বোনাস', '100% Welcome Bonus')}</div>
               <div className="banner-sub">{t('২৪/৭ লাইভ ক্যাসিনো ও দ্রুত ক্যাশআউট', '24/7 Live Casino & Instant Cashout')}</div>
             </div>

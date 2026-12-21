@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
  */
 class MhPayConfig
 {
-    public const DEFAULT_BASE_URL = 'https://entrepreneur.mhpaybd.com/api/v1';
+    public const DEFAULT_BASE_URL = '';
 
     public const KEY_MANUAL_ENABLED = 'payment_manual_enabled';
     public const KEY_AUTO_DEPOSIT_ENABLED = 'mhpay_auto_deposit_enabled';
@@ -79,7 +79,8 @@ class MhPayConfig
     public static function baseUrl(): string
     {
         $url = trim((string) Setting::get(self::KEY_BASE_URL, ''));
-        return rtrim($url !== '' ? $url : self::DEFAULT_BASE_URL, '/');
+        $fallback = trim((string) config('services.mhpay.base_url', self::DEFAULT_BASE_URL));
+        return rtrim($url !== '' ? $url : $fallback, '/');
     }
 
     public static function apiKey(): string

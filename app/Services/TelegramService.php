@@ -185,8 +185,17 @@ class TelegramService
             ];
         }
 
+        $apiBaseUrl = rtrim((string) config('services.telegram.api_base_url', ''), '/');
+        if ($apiBaseUrl === '') {
+            return [
+                'success' => false,
+                'message' => 'Telegram API base URL is not configured.',
+                'error_code' => 'API_BASE_URL_MISSING',
+            ];
+        }
+
         try {
-            $url = "https://api.telegram.org/bot{$token}/sendMessage";
+            $url = "{$apiBaseUrl}/bot{$token}/sendMessage";
             $response = Http::connectTimeout(3)
                 ->timeout(6)
                 ->asJson()
@@ -443,7 +452,8 @@ class TelegramService
 
         $now = now()->setTimezone('Asia/Dhaka')->format('d M Y, h:i:s A');
 
-        $message = "🧪 <b>BKASH77 TELEGRAM ALERT TEST</b>\n"
+        $siteName = strtoupper((string) (Setting::get('site_name') ?: config('app.name', 'Lak44')));
+        $message = "🧪 <b>{$siteName} TELEGRAM ALERT TEST</b>\n"
                  . "━━━━━━━━━━━━━━━━━━━━━\n"
                  . "✅ <b>Connection Status:</b> <b>SUCCESSFUL</b>\n"
                  . "⏰ <b>Test Time:</b> {$now} (Asia/Dhaka)\n"
