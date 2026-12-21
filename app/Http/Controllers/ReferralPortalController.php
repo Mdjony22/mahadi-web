@@ -484,7 +484,8 @@ class ReferralPortalController extends Controller
 
         foreach ($localApkPaths as $path) {
             if (file_exists($path)) {
-                return response()->download($path, 'lak44-referral.apk', [
+                $apkSlug = \Illuminate\Support\Str::slug((string) (\App\Models\Setting::get('site_name') ?: config('app.name', 'app'))) ?: 'app';
+        return response()->download($path, "{$apkSlug}-referral.apk", [
                     'Content-Type' => 'application/vnd.android.package-archive',
                 ]);
             }

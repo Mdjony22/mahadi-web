@@ -383,8 +383,8 @@
 
     <!-- Accessible Meta Header -->
     <div style="display:none;" aria-hidden="true">
-        <span>LAK44 USER PROFILE</span>
-        <span>LAK44 VIP VIP GOLD MEMBER Section 1 — Funds Section 2 — History Section 3 — Claims / Rewards Section 4 — Profile Bet Record / Bet History Turnover</span>
+        <span>{{ strtoupper(\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} USER PROFILE</span>
+        <span>{{ strtoupper(\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} VIP VIP GOLD MEMBER Section 1 — Funds Section 2 — History Section 3 — Claims / Rewards Section 4 — Profile Bet Record / Bet History Turnover</span>
         <i class="fa-solid fa-gear"></i>
         <i class="fa-solid fa-user-pen"></i>
         <i class="fa-solid fa-key"></i>
@@ -1619,7 +1619,7 @@
 
 
     function updateUnreadBadges() {
-        const seenTx = parseInt(localStorage.getItem('lak44_seen_tx_count_{{ $user->id }}') || '0', 10);
+        const seenTx = parseInt(localStorage.getItem('app_seen_tx_count_{{ $user->id }}') || '0', 10);
         const totalTx = {{ $totalTransactionsCount ?? 0 }};
         const unreadTx = Math.max(0, totalTx - seenTx);
         const txBadge = document.getElementById('txBadgeCount');
@@ -1632,7 +1632,7 @@
             }
         }
 
-        const seenBet = parseInt(localStorage.getItem('lak44_seen_bet_count_{{ $user->id }}') || '0', 10);
+        const seenBet = parseInt(localStorage.getItem('app_seen_bet_count_{{ $user->id }}') || '0', 10);
         const totalBet = {{ $betRecords->total() ?? 0 }};
         const unreadBet = Math.max(0, totalBet - seenBet);
         const betBadge = document.getElementById('betBadgeCount');
@@ -1658,10 +1658,10 @@
             modal.classList.add('active');
         }
         if (modalId === 'transactionRecordModal') {
-            localStorage.setItem('lak44_seen_tx_count_{{ $user->id }}', '{{ $totalTransactionsCount ?? 0 }}');
+            localStorage.setItem('app_seen_tx_count_{{ $user->id }}', '{{ $totalTransactionsCount ?? 0 }}');
             updateUnreadBadges();
         } else if (modalId === 'betHistoryModal') {
-            localStorage.setItem('lak44_seen_bet_count_{{ $user->id }}', '{{ $betRecords->total() ?? 0 }}');
+            localStorage.setItem('app_seen_bet_count_{{ $user->id }}', '{{ $betRecords->total() ?? 0 }}');
             updateUnreadBadges();
         }
     }
@@ -1672,10 +1672,10 @@
             modal.classList.remove('active');
         }
         if (modalId === 'transactionRecordModal') {
-            localStorage.setItem('lak44_seen_tx_count_{{ $user->id }}', '{{ $totalTransactionsCount ?? 0 }}');
+            localStorage.setItem('app_seen_tx_count_{{ $user->id }}', '{{ $totalTransactionsCount ?? 0 }}');
             updateUnreadBadges();
         } else if (modalId === 'betHistoryModal') {
-            localStorage.setItem('lak44_seen_bet_count_{{ $user->id }}', '{{ $betRecords->total() ?? 0 }}');
+            localStorage.setItem('app_seen_bet_count_{{ $user->id }}', '{{ $betRecords->total() ?? 0 }}');
             updateUnreadBadges();
         }
     }

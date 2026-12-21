@@ -33,7 +33,7 @@ export function invalidateCache(prefix) {
 async function cachedGet(url, ttlMs = 60000) {
   const now = Date.now();
   // Responses carry language-specific labels, so cache per selected language
-  const lang = (typeof localStorage !== 'undefined' && localStorage.getItem('lak44_lang')) === 'en' ? 'en' : 'bn';
+  const lang = (typeof localStorage !== 'undefined' && localStorage.getItem('app_lang')) === 'en' ? 'en' : 'bn';
   const key = `${url}|${lang}`;
   if (memoryCache.has(key)) {
     const item = memoryCache.get(key);
@@ -80,7 +80,7 @@ export async function apiRequest(url, options = {}) {
     Accept: 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
     // Selected UI language, so server messages come back in that language only
-    'X-Locale': (typeof localStorage !== 'undefined' && localStorage.getItem('lak44_lang')) === 'en' ? 'en' : 'bn',
+    'X-Locale': (typeof localStorage !== 'undefined' && localStorage.getItem('app_lang')) === 'en' ? 'en' : 'bn',
   };
 
   if (csrfToken) {

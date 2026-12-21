@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>@yield('title', 'Error') - {{ \App\Models\Setting::get('site_name', 'Lak44') }}</title>
+    <title>@yield('title', 'Error') - {{ (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }}</title>
 
     <!-- Dynamic Favicon -->
     @php
         $favicon = \App\Models\Setting::get('favicon', '');
         $siteLogo = \App\Models\Setting::get('site_logo', '');
-        $siteName = \App\Models\Setting::get('site_name', 'Lak44');
-        $liveSupport = \App\Models\Setting::get('live_support_url', 'https://t.me/lak44_support');
+        $siteName = (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform'));
+        $liveSupport = \App\Models\Setting::get('live_support_url', '#');
         $whatsappNum = \App\Models\Setting::get('whatsapp_number', '+8801700000000');
     @endphp
     @if(!empty($favicon))

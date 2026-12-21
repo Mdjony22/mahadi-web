@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'রেফারেল পার্টনার পোর্টাল') - {{ \App\Models\Setting::get('site_name', 'LAK44') }}</title>
+    <title>@yield('title', 'রেফারেল পার্টনার পোর্টাল') - {{ (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }}</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +113,7 @@
             request()->header('X-App-Platform') ||
             session('is_web_to_app', false) ||
             (!empty($xReq) && !str_contains(strtolower($xReq), 'browser')) ||
-            preg_match('/(wv|WebView|Version\/[\d.]+\s+Chrome\/[\d.]+\s+Mobile|MobileApp|lak44App|LAK44Referral|CustomApp|ReactNativeWebView)/i', $ua)
+            preg_match('/(wv|WebView|Version\/[\d.]+\s+Chrome\/[\d.]+\s+Mobile|MobileApp|CustomApp|ReactNativeWebView)/i', $ua)
         ) {
             $isWebToApp = true;
         }
@@ -121,14 +121,14 @@
 
     @if(!$isWebToApp)
     <!-- Top Referral App Download Banner (Browser Only) -->
-    <div id="lak44_ref_top_banner"
-         x-data="{ showAppBanner: sessionStorage.getItem('lak44_ref_top_banner_closed') !== 'true' }"
+    <div id="app_ref_top_banner"
+         x-data="{ showAppBanner: sessionStorage.getItem('app_ref_top_banner_closed') !== 'true' }"
          x-show="showAppBanner"
          x-cloak
          class="web-to-app-hidden bg-[#e60073] text-white flex items-center justify-between px-3 sm:px-6 py-2 text-xs sm:text-sm relative z-50 shadow-md">
         <div class="flex items-center gap-2 sm:gap-3">
             <button type="button"
-                    @click="showAppBanner = false; sessionStorage.setItem('lak44_ref_top_banner_closed', 'true');"
+                    @click="showAppBanner = false; sessionStorage.setItem('app_ref_top_banner_closed', 'true');"
                     class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xs transition"
                     title="বন্ধ করুন"
                     aria-label="Close banner">
@@ -270,7 +270,7 @@
     <!-- Desktop Minimal Footer -->
     <footer class="hidden md:block py-6 border-t border-slate-900 bg-slate-950 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div>&copy; {{ date('Y') }} {{ \App\Models\Setting::get('site_name', 'LAK44') }} Referral Partnership. All rights reserved.</div>
+            <div>&copy; {{ date('Y') }} {{ (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} Referral Partnership. All rights reserved.</div>
             <div class="flex items-center gap-4 text-slate-400">
                 <a href="{{ route('home') }}" class="hover:text-amber-400 transition">Main Lobby</a>
                 <a href="{{ route('profile.index') }}" class="hover:text-amber-400 transition">Player Profile</a>
@@ -443,11 +443,11 @@ s0.parentNode.insertBefore(s1,s0);
             });
         }
 
-        function shareReferralLink(url, title = 'Join LAK44 using my referral code!') {
+        function shareReferralLink(url, title = 'Join {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} using my referral code!') {
             if (navigator.share) {
                 navigator.share({
                     title: title,
-                    text: 'Join LAK44 Online Gaming Platform and earn exciting bonuses!',
+                    text: 'Join {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Online Gaming Platform and earn exciting bonuses!',
                     url: url
                 }).catch(err => {
                     if (err.name !== 'AbortError') {
@@ -464,41 +464,41 @@ s0.parentNode.insertBefore(s1,s0);
         // -----------------------------------------------------------------
         function isWebToApp() {
             if (@json((bool)$isWebToApp)) return true;
-            if (sessionStorage.getItem('lak44_is_web_to_app') === 'true') return true;
+            if (sessionStorage.getItem('app_is_web_to_app') === 'true') return true;
 
             // Standalone or Fullscreen display-mode (Installed Web-to-App wrapper)
             if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) {
-                sessionStorage.setItem('lak44_is_web_to_app', 'true');
+                sessionStorage.setItem('app_is_web_to_app', 'true');
                 return true;
             }
             if (window.navigator && window.navigator.standalone === true) {
-                sessionStorage.setItem('lak44_is_web_to_app', 'true');
+                sessionStorage.setItem('app_is_web_to_app', 'true');
                 return true;
             }
 
             // Injected Native App Bridges
-            if (window.Android || window.AndroidBridge || window.ReactNativeWebView || window.flutter_inappwebview || window.isNativeApp || window.LAK44Native || window.LAK44App) {
-                sessionStorage.setItem('lak44_is_web_to_app', 'true');
+            if (window.Android || window.AndroidBridge || window.ReactNativeWebView || window.flutter_inappwebview || window.isNativeApp || window.NativeApp) {
+                sessionStorage.setItem('app_is_web_to_app', 'true');
                 return true;
             }
 
             // User Agent signatures of WebView / Web-to-App wrappers
             var ua = navigator.userAgent || '';
-            if (/\bwv\b|WebView|Version\/[\d.]+\s+Chrome\/[\d.]+\s+Mobile|MobileApp|lak44App|LAK44Referral|CustomApp|ReactNativeWebView|Android.*;\s*wv/i.test(ua)) {
-                sessionStorage.setItem('lak44_is_web_to_app', 'true');
+            if (/\bwv\b|WebView|Version\/[\d.]+\s+Chrome\/[\d.]+\s+Mobile|MobileApp|CustomApp|ReactNativeWebView|Android.*;\s*wv/i.test(ua)) {
+                sessionStorage.setItem('app_is_web_to_app', 'true');
                 return true;
             }
 
             // Document Referrer from Android Package Intent
             if (document.referrer && document.referrer.indexOf('android-app://') !== -1) {
-                sessionStorage.setItem('lak44_is_web_to_app', 'true');
+                sessionStorage.setItem('app_is_web_to_app', 'true');
                 return true;
             }
 
             // URL parameter passed by app wrapper
             var urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('app') === '1' || urlParams.get('is_app') === '1' || urlParams.get('source') === 'app' || urlParams.get('mode') === 'app') {
-                sessionStorage.setItem('lak44_is_web_to_app', 'true');
+                sessionStorage.setItem('app_is_web_to_app', 'true');
                 return true;
             }
 
@@ -507,7 +507,7 @@ s0.parentNode.insertBefore(s1,s0);
 
         function applyWebToAppRestrictions() {
             if (isWebToApp()) {
-                var topBanner = document.getElementById('lak44_ref_top_banner');
+                var topBanner = document.getElementById('app_ref_top_banner');
                 if (topBanner) topBanner.style.setProperty('display', 'none', 'important');
 
                 var modal = document.getElementById('referralAppNoticeModal');
@@ -523,14 +523,14 @@ s0.parentNode.insertBefore(s1,s0);
 
         window.recordReferralAppDownload = function() {
             try {
-                localStorage.setItem('lak44_referral_app_downloaded', 'true');
-                sessionStorage.setItem('lak44_ref_session_notice_seen', 'true');
+                localStorage.setItem('app_referral_app_downloaded', 'true');
+                sessionStorage.setItem('app_ref_session_notice_seen', 'true');
             } catch (e) {}
         };
 
         window.dismissReferralAppNoticeModal = function() {
             try {
-                sessionStorage.setItem('lak44_ref_session_notice_seen', 'true');
+                sessionStorage.setItem('app_ref_session_notice_seen', 'true');
             } catch (e) {}
             var modal = document.getElementById('referralAppNoticeModal');
             if (modal) {
@@ -555,14 +555,14 @@ s0.parentNode.insertBefore(s1,s0);
             // Check if user has already downloaded the app
             var hasDownloaded = false;
             try {
-                hasDownloaded = (localStorage.getItem('lak44_referral_app_downloaded') === 'true');
+                hasDownloaded = (localStorage.getItem('app_referral_app_downloaded') === 'true');
             } catch(e) {}
 
             // If NOT downloaded yet, trigger notice on first visit or new session
             if (!hasDownloaded) {
                 var sessionSeen = false;
                 try {
-                    sessionSeen = (sessionStorage.getItem('lak44_ref_session_notice_seen') === 'true');
+                    sessionSeen = (sessionStorage.getItem('app_ref_session_notice_seen') === 'true');
                 } catch(e) {}
 
                 if (!sessionSeen) {

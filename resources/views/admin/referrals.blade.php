@@ -135,7 +135,7 @@
                     </label>
                     <div class="relative">
                         <input type="url" name="referral_app_download_url" value="{{ old('referral_app_download_url', $stats['referral_app_download_url'] ?? '') }}"
-                            placeholder="https://lak44.com/download/referral-app.apk"
+                            placeholder="https://yourdomain.com/download/referral-app.apk"
                             class="w-full pl-9 pr-3 py-2 bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-400">
                         <i class="fa-solid fa-link absolute left-3 top-2.5 text-xs text-amber-400"></i>
                     </div>

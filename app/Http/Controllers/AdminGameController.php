@@ -90,7 +90,7 @@ class AdminGameController extends Controller
         ]);
 
         $name = trim($request->name);
-        $provider = trim($request->provider ?? ((Setting::get('site_name') ?: config('app.name', 'Lak44')) . ' Gaming'));
+        $provider = trim($request->provider ?? ((Setting::get('site_name') ?: config('app.name', 'Platform')) . ' Gaming'));
         $gameCode = $request->filled('game_code') 
             ? trim($request->game_code) 
             : strtoupper(Str::slug($name)) . '_' . rand(100, 999);

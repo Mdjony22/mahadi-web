@@ -20,7 +20,7 @@ class Slider extends Model
     ];
 
     protected $attributes = [
-        'brand' => 'Lak44',
+        'brand' => 'Default',
         'sub_bn' => '',
         'sub_en' => '',
         'title_en' => '',

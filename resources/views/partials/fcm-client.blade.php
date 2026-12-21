@@ -8,7 +8,7 @@
 
 @if(!$isAdminDisabled)
 <!-- Real-Time FCM Push Notification Manager for {{ ucfirst($userType) }} -->
-<div id="lak44-fcm-prompt-container" style="display: none;" class="fixed bottom-4 right-4 z-50 max-w-md w-full px-3 transition-all duration-300">
+<div id="app-fcm-prompt-container" style="display: none;" class="fixed bottom-4 right-4 z-50 max-w-md w-full px-3 transition-all duration-300">
     <div class="bg-slate-900 border-2 border-amber-400/80 rounded-2xl p-4 shadow-2xl backdrop-blur-md text-white relative overflow-hidden">
         <div class="absolute -top-10 -right-10 w-28 h-28 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -21,7 +21,7 @@
                     <h4 class="text-sm font-black text-amber-400 flex items-center gap-1.5">
                         <span>পুশ নোটিফিকেশন চালু করুন</span>
                     </h4>
-                    <button type="button" id="lak44-fcm-dismiss-btn" class="text-slate-400 hover:text-white text-base leading-none p-1">
+                    <button type="button" id="app-fcm-dismiss-btn" class="text-slate-400 hover:text-white text-base leading-none p-1">
                         &times;
                     </button>
                 </div>
@@ -33,11 +33,11 @@
                     @endif
                 </p>
                 <div class="flex items-center gap-2.5 mt-3">
-                    <button type="button" id="lak44-fcm-enable-btn" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
+                    <button type="button" id="app-fcm-enable-btn" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-check"></i>
                         <span>এখনই চালু করুন</span>
                     </button>
-                    <button type="button" id="lak44-fcm-later-btn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+                    <button type="button" id="app-fcm-later-btn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
                         <span>পরে</span>
                     </button>
                 </div>
@@ -55,9 +55,9 @@
     const FB_CONFIG = @json($fbConfig);
     const VAPID_KEY = @json($fbVapidKey);
 
-    const STORAGE_KEY_TOKEN = 'lak44_fcm_token_' + USER_TYPE;
-    const STORAGE_KEY_SYNCED = 'lak44_fcm_synced_' + USER_TYPE;
-    const SESSION_KEY_DISMISSED = 'lak44_fcm_prompt_dismissed_' + USER_TYPE;
+    const STORAGE_KEY_TOKEN = 'app_fcm_token_' + USER_TYPE;
+    const STORAGE_KEY_SYNCED = 'app_fcm_synced_' + USER_TYPE;
+    const SESSION_KEY_DISMISSED = 'app_fcm_prompt_dismissed_' + USER_TYPE;
 
     // Check browser compatibility
     if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
@@ -207,7 +207,7 @@
                             badge: '/images/logo.png',
                             vibrate: [300, 100, 300],
                             requireInteraction: true,
-                            tag: 'lak44-alert-' + Date.now(),
+                            tag: 'app-alert-' + Date.now(),
                             data: { url: link || '/' }
                         });
                         notif.onclick = function(e) {
@@ -260,10 +260,10 @@
 
     // Check permission state and handle prompt UI
     document.addEventListener('DOMContentLoaded', function() {
-        const promptContainer = document.getElementById('lak44-fcm-prompt-container');
-        const enableBtn = document.getElementById('lak44-fcm-enable-btn');
-        const laterBtn = document.getElementById('lak44-fcm-later-btn');
-        const dismissBtn = document.getElementById('lak44-fcm-dismiss-btn');
+        const promptContainer = document.getElementById('app-fcm-prompt-container');
+        const enableBtn = document.getElementById('app-fcm-enable-btn');
+        const laterBtn = document.getElementById('app-fcm-later-btn');
+        const dismissBtn = document.getElementById('app-fcm-dismiss-btn');
 
         function dismissPrompt() {
             sessionStorage.setItem(SESSION_KEY_DISMISSED, 'true');

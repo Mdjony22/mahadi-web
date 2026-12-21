@@ -15,7 +15,7 @@ class Game extends Model
     protected static function booted()
     {
         $flushCatalogCache = static function (): void {
-            \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+            \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
             \Illuminate\Support\Facades\Cache::forget('home_site_catalog_v2');
             \Illuminate\Support\Facades\Cache::forget('home_site_catalog_v1');
         };

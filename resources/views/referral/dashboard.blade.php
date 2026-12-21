@@ -24,7 +24,7 @@
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 mt-0.5">
-                       Welcome to LAK44 Reffer Program.
+                       Welcome to {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Referral Program.
                     </p>
                 </div>
             </div>
@@ -108,7 +108,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <h3 class="text-sm sm:text-base font-black text-white">LAK44 রেফারেল পার্টনার কাস্টম অ্যাপ</h3>
+                        <h3 class="text-sm sm:text-base font-black text-white">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} রেফারেল পার্টনার কাস্টম অ্যাপ</h3>
                         <span class="text-[10px] bg-emerald-500/15 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
                             <i class="fa-solid fa-check text-[9px]"></i>
                             <span>Dedicated APK</span>

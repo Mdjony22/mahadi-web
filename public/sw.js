@@ -1,5 +1,5 @@
-const CACHE_NAME = 'lak44-pwa-v3';
-const DYNAMIC_CACHE = 'lak44-dynamic-v3';
+const CACHE_NAME = 'app-pwa-v3';
+const DYNAMIC_CACHE = 'app-dynamic-v3';
 
 const PRECACHE_ASSETS = [
   '/',

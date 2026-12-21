@@ -61,7 +61,7 @@ return new class extends Migration
         // 5. Sliders (Hero Carousel)
         Schema::create('sliders', function (Blueprint $table) {
             $table->id();
-            $table->string('brand')->default('Lak44');
+            $table->string('brand')->default('Default');
             $table->string('title_bn');
             $table->string('title_en')->nullable();
             $table->string('sub_bn')->nullable();

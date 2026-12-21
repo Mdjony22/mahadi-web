@@ -28,26 +28,26 @@ export default function PushNotificationPrompt() {
 
         if (currentPerm === 'granted') {
           // Token is already permitted, ensure registered with backend silently
-          const lastRegistered = localStorage.getItem('lak44_fcm_registered_at');
+          const lastRegistered = localStorage.getItem('app_fcm_registered_at');
           const twelveHoursAgo = Date.now() - 12 * 60 * 60 * 1000;
           if (!lastRegistered || Number(lastRegistered) < twelveHoursAgo) {
             const res = await registerForFirebasePush(fbConfig, vapidKey);
             if (res.success) {
-              localStorage.setItem('lak44_fcm_registered_at', String(Date.now()));
+              localStorage.setItem('app_fcm_registered_at', String(Date.now()));
             }
           }
         } else if (currentPerm === 'default') {
           // Standard clean browser notification permission request without bloat
-          const hasPrompted = sessionStorage.getItem('lak44_perm_prompted');
+          const hasPrompted = sessionStorage.getItem('app_perm_prompted');
           if (!hasPrompted) {
-            sessionStorage.setItem('lak44_perm_prompted', '1');
+            sessionStorage.setItem('app_perm_prompted', '1');
             setTimeout(async () => {
               try {
                 const perm = await Notification.requestPermission();
                 if (perm === 'granted') {
                   const res = await registerForFirebasePush(fbConfig, vapidKey);
                   if (res.success) {
-                    localStorage.setItem('lak44_fcm_registered_at', String(Date.now()));
+                    localStorage.setItem('app_fcm_registered_at', String(Date.now()));
                   }
                 }
               } catch (e) {

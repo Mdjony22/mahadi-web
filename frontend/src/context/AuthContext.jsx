@@ -9,7 +9,7 @@ function getBootstrapData() {
       return window.__INITIAL_DATA__;
     }
     try {
-      const stored = sessionStorage.getItem('lak44_init');
+      const stored = sessionStorage.getItem('app_init');
       if (stored) {
         const parsed = JSON.parse(stored);
         if (parsed && parsed.success) return parsed;
@@ -49,7 +49,7 @@ export function AuthProvider({ children }) {
       if (res && res.success) {
         setInitData(res);
         try {
-          sessionStorage.setItem('lak44_init', JSON.stringify(res));
+          sessionStorage.setItem('app_init', JSON.stringify(res));
         } catch (e) { }
         if (res.is_authenticated && res.user) {
           setUser(res.user);

@@ -893,7 +893,7 @@
             <div class="mt-5 pt-3.5 border-t border-gray-100 dark:border-slate-700/60 flex items-center justify-between text-xs text-gray-400">
                 <span class="flex items-center gap-1.5">
                     <i class="fa-solid fa-shield-halved text-amber-400 text-[11px]"></i>
-                    {{ \App\Models\Setting::get('site_name', 'Lak44') }} Core Framework
+                    {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Core Framework
                 </span>
                 <span class="font-mono text-[11px]">v11.0-Enterprise ({{ $serverHealth['php_arch'] ?? '64-bit' }})</span>
             </div>

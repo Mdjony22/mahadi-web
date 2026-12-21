@@ -17,13 +17,13 @@ export default function EntryPopupModal() {
       // Once Per Visit: check sessionStorage
       // sessionStorage persists across in-tab page changes and refreshes,
       // but resets once the user leaves/closes the tab/browser for a new visit.
-      const alreadyShownThisVisit = sessionStorage.getItem('lak44_entry_popup_visit_shown');
+      const alreadyShownThisVisit = sessionStorage.getItem('app_entry_popup_visit_shown');
 
       if (!alreadyShownThisVisit) {
         // Automatically display upon entering user panel
         const timer = setTimeout(() => {
           setIsOpen(true);
-          sessionStorage.setItem('lak44_entry_popup_visit_shown', 'true');
+          sessionStorage.setItem('app_entry_popup_visit_shown', 'true');
         }, 500);
 
         return () => clearTimeout(timer);

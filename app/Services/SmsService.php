@@ -244,7 +244,7 @@ class SmsService
             ];
         }
 
-        $appName = Setting::get('site_name') ?: config('app.name', 'Lak44');
+        $appName = Setting::get('site_name') ?: config('app.name', 'Platform');
 
         $purposeText = match ($purpose) {
             'phone_verification' => 'Phone Number Verification',
@@ -455,7 +455,7 @@ class SmsService
             ];
         }
 
-        $appName = Setting::get('site_name') ?: config('app.name', 'Lak44');
+        $appName = Setting::get('site_name') ?: config('app.name', 'Platform');
         $testCode = (string) rand(100000, 999999);
         $testMsg = "{$appName}: This is a test SMS message. Verification code: {$testCode}. Gateway test successful.";
 

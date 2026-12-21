@@ -141,7 +141,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1">Account Name (Optional)</label>
-                        <input type="text" name="account_name" placeholder="e.g. Lak44 Ops" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3">
+                        <input type="text" name="account_name" placeholder="e.g. Official Ops" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3">
                     </div>
                 </div>
 

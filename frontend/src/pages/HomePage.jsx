@@ -52,7 +52,7 @@ const HeroSlider = React.memo(function HeroSlider({ sliders, t }) {
         ) : (
           <div className="slide active">
             <div className="banner-content banner-1">
-              <div className="banner-brand">{initData?.settings?.site_name || 'Lak44'}</div>
+              <div className="banner-brand">{initData?.settings?.site_name || 'Platform'}</div>
               <div className="banner-title">{t('১০০% স্বাগতম বোনাস', '100% Welcome Bonus')}</div>
               <div className="banner-sub">{t('২৪/৭ লাইভ ক্যাসিনো ও দ্রুত ক্যাশআউট', '24/7 Live Casino & Instant Cashout')}</div>
             </div>
@@ -308,8 +308,8 @@ export default function HomePage() {
         scrollToCategorySection(catKey);
       }
     };
-    window.addEventListener('lak44_select_category', handleCategorySelectEvent);
-    return () => window.removeEventListener('lak44_select_category', handleCategorySelectEvent);
+    window.addEventListener('app_select_category', handleCategorySelectEvent);
+    return () => window.removeEventListener('app_select_category', handleCategorySelectEvent);
   }, [scrollToCategorySection]);
 
   // Sync category if URL parameter ?category=... changes
@@ -603,8 +603,8 @@ export default function HomePage() {
                 <span className="ticker-item">
                   <i className="fa-solid fa-volume-high" style={{ color: '#fbbf24', marginRight: '6px' }}></i>
                   {t(
-                    `${initData?.settings?.site_name || 'Lak44'}-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, সর্বোচ্চ নিরাপত্তা ও ২৪/৭ লাইভ সাপোর্ট উপভোগ করুন।`,
-                    `Welcome to ${initData?.settings?.site_name || 'Lak44'}! Enjoy premium gaming, 24/7 support & instant cashout.`
+                    `${initData?.settings?.site_name || 'Platform'}-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, সর্বোচ্চ নিরাপত্তা ও ২৪/৭ লাইভ সাপোর্ট উপভোগ করুন।`,
+                    `Welcome to ${initData?.settings?.site_name || 'Platform'}! Enjoy premium gaming, 24/7 support & instant cashout.`
                   )}
                 </span>
               )}
@@ -907,12 +907,12 @@ export default function HomePage() {
       {/* 9. Company Details & Trust Badges */}
       <div className="company-about-section">
         <div className="company-title">
-          {initData?.settings?.company_title_en || initData?.site_settings?.site_title || `${initData?.settings?.site_name || 'Lak44'} Bangladesh Premier Gaming`}
+          {initData?.settings?.company_title_en || initData?.site_settings?.site_title || `${initData?.settings?.site_name || 'Platform'} Bangladesh Premier Gaming`}
         </div>
         <div className="company-desc">
           {t(
-            `${initData?.settings?.site_name || 'Lak44'} হলো বাংলাদেশের শীর্ষস্থানীয় অনলাইন গেমিং ও এন্টারটেইনমেন্ট প্ল্যাটফর্ম। আমরা নিশ্চিত করি ১০০% বিশ্বস্ততা, দ্রুততম ডিপোজিট ও উইথড্র, এবং ২৪/৭ বন্ধুত্বপূর্ণ কাস্টমার সাপোর্ট। আমাদের সাথে নিরাপদ ও দায়িত্বশীলভাবে গেম খেলুন।`,
-            `${initData?.settings?.site_name || 'Lak44'} is Bangladesh's leading online gaming and entertainment platform, delivering top security, fast deposits & cashouts, and 24/7 customer assistance.`
+            `${initData?.settings?.site_name || 'Platform'} হলো বাংলাদেশের শীর্ষস্থানীয় অনলাইন গেমিং ও এন্টারটেইনমেন্ট প্ল্যাটফর্ম। আমরা নিশ্চিত করি ১০০% বিশ্বস্ততা, দ্রুততম ডিপোজিট ও উইথড্র, এবং ২৪/৭ বন্ধুত্বপূর্ণ কাস্টমার সাপোর্ট। আমাদের সাথে নিরাপদ ও দায়িত্বশীলভাবে গেম খেলুন।`,
+            `${initData?.settings?.site_name || 'Platform'} is Bangladesh's leading online gaming and entertainment platform, delivering top security, fast deposits & cashouts, and 24/7 customer assistance.`
           )}
         </div>
         <div className="trust-badges">

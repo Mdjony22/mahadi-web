@@ -33,7 +33,7 @@ class TotpService
      */
     public function getOtpAuthUri(string $username, string $secret, ?string $issuer = null): string
     {
-        $issuer = $issuer ?: config('app.name', 'LAK44');
+        $issuer = $issuer ?: config('app.name', 'Platform');
         $cleanIssuer = rawurlencode($issuer);
         $cleanUsername = rawurlencode($username);
         $cleanSecret = rawurlencode($secret);

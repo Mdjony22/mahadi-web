@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($category->name_en ?? 'Games') . ' - Lak44')
+@section('title', ($category->name_en ?? 'Games') . ' - ' . (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')))
 
 @section('content')
 <div class="provider-page-wrapper" style="min-height:85vh; padding-bottom:40px; background:var(--bg-main, #080c18);">
@@ -109,7 +109,7 @@
                         </button>
                         <div class="game-info-bottom" onclick="launchGame({{ $game->id }}, '{{ addslashes($game->name) }}')">
                             <div class="game-name">{{ $game->name }}</div>
-                            <div class="game-provider-tag">{{ $selectedProvider->name ?? ($game->brand_id ? 'Studio #' . $game->brand_id : 'Lak44') }}</div>
+                            <div class="game-provider-tag">{{ $selectedProvider->name ?? ($game->brand_id ? 'Studio #' . $game->brand_id : (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform'))) }}</div>
                         </div>
                     </div>
                 @endforeach
@@ -197,7 +197,7 @@
                 <i class="fa-solid fa-arrow-left"></i>
                 <span>{{ ($locale ?? 'bn') == 'bn' ? 'লবি' : 'Lobby' }}</span>
             </button>
-            <div class="viewport-game-title" id="viewportActiveGameTitle">Lak44 Game</div>
+            <div class="viewport-game-title" id="viewportActiveGameTitle">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Game</div>
         </div>
         <div class="viewport-right">
             <div class="viewport-balance-chip" id="viewportPlayerBalanceChip">
@@ -271,7 +271,7 @@
             </div>
             <div class="cyber-loader-chip">
                 <span class="cyber-pulse-dot"></span>
-                <span>LAK44 CLOUD ENGINE</span>
+                <span>{{ strtoupper(\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} CLOUD ENGINE</span>
             </div>
             <h3 id="launchGameTitle" class="cyber-game-title">গেম চালু হচ্ছে...</h3>
             <div class="cyber-status-box">

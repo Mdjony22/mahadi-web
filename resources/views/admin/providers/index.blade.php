@@ -112,7 +112,7 @@
                             <td class="px-5 py-3">
                                 <div class="w-16 h-10 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center p-1 overflow-hidden">
                                     @if(!empty($p->logo))
-                                        <img src="{{ $p->logo }}" alt="{{ $p->name }}" class="max-h-full max-w-full object-contain" onerror="this.src='/img/lak44-logo.png'">
+                                        <img src="{{ $p->logo }}" alt="{{ $p->name }}" class="max-h-full max-w-full object-contain" onerror="this.src='/images/logo.png'">
                                     @else
                                         <i class="fa-solid fa-cubes text-gray-500"></i>
                                     @endif

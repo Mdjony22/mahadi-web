@@ -5,7 +5,7 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [themeMode, setThemeModeState] = useState(() => {
-    const saved = localStorage.getItem('lak44_theme_mode');
+    const saved = localStorage.getItem('app_theme_mode');
     if (saved && ['dark', 'light', 'default'].includes(saved)) {
       return saved;
     }
@@ -15,7 +15,7 @@ export function ThemeProvider({ children }) {
   const setThemeMode = (mode, persist = true) => {
     if (!['default', 'dark', 'light'].includes(mode)) mode = 'dark';
     setThemeModeState(mode);
-    localStorage.setItem('lak44_theme_mode', mode);
+    localStorage.setItem('app_theme_mode', mode);
     document.documentElement.setAttribute('data-theme', mode);
     if (document.body) {
       document.body.setAttribute('data-theme', mode);

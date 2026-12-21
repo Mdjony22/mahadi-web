@@ -394,7 +394,7 @@ class PlayerSecurityController extends Controller
         }
 
         $secret = $this->totpService->generateSecret(16);
-        $appName = config('app.name', 'LAK44');
+        $appName = \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform');
         $otpAuthUri = $this->totpService->getOtpAuthUri($player->username, $secret, $appName);
         $recovery = $this->totpService->generateRecoveryCodes(8);
 

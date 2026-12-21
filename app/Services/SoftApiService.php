@@ -798,7 +798,7 @@ class SoftApiService
             $syncedCount++;
         }
 
-        Cache::forget('lak44_public_catalog_bootstrap_v2');
+        Cache::forget('public_catalog_bootstrap_v2');
 
         return ['success' => true, 'synced' => $syncedCount, 'message' => "Successfully synchronized {$syncedCount} game providers."];
     }
@@ -1104,7 +1104,7 @@ class SoftApiService
         // Deactivate any dummy games that have no game_code / game_uid
         Game::whereNull('game_code')->orWhere('game_code', '')->update(['is_active' => false]);
 
-        Cache::forget('lak44_public_catalog_bootstrap_v2');
+        Cache::forget('public_catalog_bootstrap_v2');
 
         return [
             'success' => true,

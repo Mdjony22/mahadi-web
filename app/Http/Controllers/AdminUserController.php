@@ -82,7 +82,7 @@ class AdminUserController extends Controller
             'phone' => $request->phone,
             'phone_verified_at' => $isPhoneVerified ? now() : null,
             'phone_verified_number' => $isPhoneVerified ? $request->phone : null,
-            'email' => $request->email ?? ($request->username . '@lak44.com'),
+            'email' => $request->email ?? ($request->username . '@' . (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'example.com')),
             'password' => Hash::make($request->password),
             'security_pin' => Hash::make('1234'),
             'referral_code' => 'LAK' . strtoupper(Str::random(6)),

@@ -283,7 +283,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <div>
                         <label class="block text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1">Email Address</label>
-                        <input type="email" name="email" placeholder="manager@lak44.com" class="w-full bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 rounded-xl p-3 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-amber-400">
+                        <input type="email" name="email" placeholder="manager@example.com" class="w-full bg-gray-50 dark:bg-slate-950 border border-gray-200 dark:border-slate-800 rounded-xl p-3 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-amber-400">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-500 dark:text-slate-400 mb-1">Login Password <span class="text-rose-500">*</span></label>

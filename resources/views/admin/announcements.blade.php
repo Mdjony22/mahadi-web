@@ -6,8 +6,8 @@
 
 @section('content')
 <div x-data="{ 
-    previewBn: 'Lak44-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, দ্রুততম ডিপোজিট ও ইনস্ট্যান্ট উইথড্র সুবিধা উপভোগ করুন।',
-    previewEn: 'Welcome to Lak44! Enjoy the best gaming experience, fastest deposits and instant withdrawals.',
+    previewBn: '{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }}-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, দ্রুততম ডিপোজিট ও ইনস্ট্যান্ট উইথড্র সুবিধা উপভোগ করুন।',
+    previewEn: 'Welcome to {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }}! Enjoy the best gaming experience, fastest deposits and instant withdrawals.',
     previewLang: 'bn',
     editModalOpen: false,
     editId: null,
@@ -104,12 +104,12 @@
                 @csrf
                 <div>
                     <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">Notice Text (Bangla) *</label>
-                    <textarea name="text_bn" rows="3" required x-model="previewBn" placeholder="যেমন: Lak44-এ স্বাগতম! আজই যোগ দিন এবং জিতে নিন আকর্ষণীয় পুরস্কার।" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl p-3 text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-400 resize-none"></textarea>
+                    <textarea name="text_bn" rows="3" required x-model="previewBn" placeholder="এখানে বাংলা অ্যানাউন্সমেন্ট লিখুন..." class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl p-3 text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-400 resize-none"></textarea>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">Notice Text (English)</label>
-                    <textarea name="text_en" rows="3" x-model="previewEn" placeholder="e.g. Welcome to Lak44! Join today and win exciting prizes." class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl p-3 text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-400 resize-none"></textarea>
+                    <textarea name="text_en" rows="3" x-model="previewEn" placeholder="Enter English announcement text..." class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl p-3 text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-400 resize-none"></textarea>
                 </div>
 
                 <div class="flex items-center gap-3 pt-2">

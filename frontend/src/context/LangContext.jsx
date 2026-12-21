@@ -4,13 +4,13 @@ const LangContext = createContext();
 
 export function LangProvider({ children }) {
   const [lang, setLangState] = useState(() => {
-    return localStorage.getItem('lak44_lang') || 'bn';
+    return localStorage.getItem('app_lang') || 'bn';
   });
 
   const setLang = (newLang) => {
     if (['bn', 'en'].includes(newLang)) {
       setLangState(newLang);
-      localStorage.setItem('lak44_lang', newLang);
+      localStorage.setItem('app_lang', newLang);
       document.documentElement.setAttribute('lang', newLang);
     }
   };

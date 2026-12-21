@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="bn">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="theme-color" content="#070b18">
-    <title>আপনি অফলাইনে আছেন (Offline) - LAK44</title>
+    <title>আপনি অফলাইনে আছেন (Offline)</title>
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             background-color: #070b18;
@@ -23,6 +25,7 @@
             padding: 24px;
             text-align: center;
         }
+
         .offline-card {
             background: linear-gradient(145deg, #0f172a, #1e293b);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -32,6 +35,7 @@
             width: 100%;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
         }
+
         .icon-container {
             width: 88px;
             height: 88px;
@@ -45,18 +49,21 @@
             font-size: 36px;
             color: #ef4444;
         }
+
         h1 {
             font-size: 22px;
             font-weight: 700;
             color: #ffffff;
             margin-bottom: 12px;
         }
+
         p {
             font-size: 14px;
             color: #94a3b8;
             line-height: 1.6;
             margin-bottom: 28px;
         }
+
         .btn-retry {
             display: inline-flex;
             align-items: center;
@@ -74,9 +81,11 @@
             box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
+
         .btn-retry:active {
             transform: scale(0.98);
         }
+
         .status-badge {
             margin-top: 20px;
             display: inline-block;
@@ -88,6 +97,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="offline-card">
         <div class="icon-container">
@@ -95,7 +105,7 @@
         </div>
         <h1>আপনার ইন্টারনেট সংযোগ বিচ্ছিন্ন</h1>
         <p>বর্তমানে কোনো ইন্টারনেট কানেকশন পাওয়া যাচ্ছে না। সংযোগটি পুনরায় পরীক্ষা করুন এবং পেজটি রিফ্রেশ করুন।</p>
-        
+
         <button class="btn-retry" onclick="window.location.reload()">
             🔄 পুনরায় চেষ্টা করুন (Retry Connection)
         </button>
@@ -106,16 +116,17 @@
     </div>
 
     <script>
-        window.addEventListener('online', function() {
+        window.addEventListener('online', function () {
             var badge = document.getElementById('statusBadge');
             if (badge) {
                 badge.style.color = '#10b981';
                 badge.textContent = 'স্ট্যাটাস: সংযোগ পুনঃস্থাপিত (Reconnected!)';
             }
-            setTimeout(function() {
+            setTimeout(function () {
                 window.location.reload();
             }, 1000);
         });
     </script>
 </body>
+
 </html>

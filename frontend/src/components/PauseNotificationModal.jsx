@@ -34,7 +34,7 @@ export default function PauseNotificationModal() {
           icon: window.__INITIAL_DATA__?.settings?.site_logo || '/images/logo.png',
           badge: window.__INITIAL_DATA__?.settings?.site_logo || '/images/logo.png',
           vibrate: [200, 100, 200, 100, 200],
-          tag: 'lak44-pause-' + (config.updated_at || '1'),
+          tag: 'app-pause-' + (config.updated_at || '1'),
           renotify: true,
           data: {
             url: config.link || '/',
@@ -90,7 +90,7 @@ export default function PauseNotificationModal() {
       setIsOpen(true);
 
       // Check if this notice version has already been pushed to phone notification bar in this session
-      const noticeKey = `lak44_phone_notice_${pauseConfig.updated_at || 'active'}`;
+      const noticeKey = `app_phone_notice_${pauseConfig.updated_at || 'active'}`;
       const alreadyPushed = sessionStorage.getItem(noticeKey);
 
       if (!alreadyPushed && !isPushSentRef.current) {

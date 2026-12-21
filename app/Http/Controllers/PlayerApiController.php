@@ -86,9 +86,9 @@ class PlayerApiController extends Controller
      */
     public static function getPublicCatalogBootstrap()
     {
-        return Cache::remember('lak44_public_catalog_bootstrap_v2', 180, function () {
+        return Cache::remember('public_catalog_bootstrap_v2', 180, function () {
             // Site Settings (DB Setting overrides .env APP_NAME)
-            $siteName = Setting::get('site_name') ?: config('app.name', 'Lak44');
+            $siteName = Setting::get('site_name') ?: config('app.name', 'Platform');
             $siteSettings = [
                 'site_name' => $siteName,
                 'site_logo' => Setting::get('site_logo') ?: '/images/logo.png',
@@ -503,8 +503,8 @@ class PlayerApiController extends Controller
             ],
             'vip_cashback' => $playerModel ? app(VipCashbackService::class)->getPlayerSummary($playerModel) : null,
             'support' => [
-                'telegram_link' => Setting::get('telegram_support_link', Setting::get('live_support_url', 'https://t.me/lak44_support')),
-                'live_support_url' => Setting::get('live_support_url', 'https://t.me/lak44_support'),
+                'telegram_link' => Setting::get('telegram_support_link', Setting::get('live_support_url', '')),
+                'live_support_url' => Setting::get('live_support_url', ''),
             ],
             'transactions' => $transactions,
             'bet_records' => $betRecords,
@@ -1252,7 +1252,7 @@ class PlayerApiController extends Controller
                 'success' => true,
                 'message' => $bonusAmountToCredit > 0
                     ? 'Account registered successfully! Welcome bonus credited to your account.'
-                    : 'Account registered successfully! Welcome to ' . (Setting::get('site_name') ?: config('app.name', 'Lak44')) . '.',
+                    : 'Account registered successfully! Welcome to ' . (Setting::get('site_name') ?: config('app.name', 'Platform')) . '.',
                 'user' => [
                     'id' => $player->id,
                     'player_id' => $player->player_id,

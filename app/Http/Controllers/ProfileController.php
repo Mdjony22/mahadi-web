@@ -1137,7 +1137,7 @@ class ProfileController extends Controller
             $request->session()->regenerate();
             DB::commit();
 
-            return redirect()->route('profile.index')->with('success', 'Registration successful! Welcome to ' . Setting::get('site_name', 'Lak44'));
+            return redirect()->route('profile.index')->with('success', 'Registration successful! Welcome to ' . (Setting::get('site_name') ?: config('app.name', 'Platform')));
         } catch (\Exception $e) {
             DB::rollBack();
             \Illuminate\Support\Facades\Log::error("Registration error: " . $e->getMessage());

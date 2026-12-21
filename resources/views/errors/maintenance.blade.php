@@ -1,6 +1,6 @@
 @extends('errors.layout')
 
-@section('title', 'System Maintenance - ' . \App\Models\Setting::get('site_name', 'Lak44'))
+@section('title', 'System Maintenance - ' . (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')))
 
 @section('glow_color', 'rgba(168, 85, 247, 0.18)')
 @section('badge_bg', 'rgba(168, 85, 247, 0.15)')

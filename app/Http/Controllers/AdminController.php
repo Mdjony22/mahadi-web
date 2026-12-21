@@ -1465,7 +1465,7 @@ class AdminController extends Controller
         }
 
         // Always invalidate cache when settings change
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         if ($request->filled('register_bonus_amount')) {
             \App\Models\Bonus::updateOrCreate(
@@ -1517,7 +1517,7 @@ class AdminController extends Controller
             Setting::set('site_favicon', $fav);
         }
 
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         $tab = trim((string) $request->input('active_tab', ''));
         $allowedTabs = ['branding', 'theme', 'apps', 'commissions', 'deposit', 'bonuses', 'alerts', 'sms', 'maintenance'];
@@ -1544,7 +1544,7 @@ class AdminController extends Controller
         } else {
             Setting::set('pause_notification_enabled', '0');
         }
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         $msg = $status === 'paused' 
             ? 'নোটিফিকেশন সফলভাবে স্থগিত (Paused) করা হয়েছে।' 

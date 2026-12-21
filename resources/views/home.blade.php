@@ -518,7 +518,7 @@
             @else
                 <div class="slide active">
                     <div class="banner-content banner-1">
-                        <div class="banner-brand">Lak44</div>
+                        <div class="banner-brand">{{ \App\Models\Setting::get("site_name") ?: config("app.name", "Platform") }}</div>
                         <div class="banner-title">{{ ($locale ?? 'bn') == 'bn' ? '১০০% স্বাগতম বোনাস' : '100% Welcome Bonus' }}</div>
                         <div class="banner-sub">{{ ($locale ?? 'bn') == 'bn' ? '২৪/৭ লাইভ ক্যাসিনো ও দ্রুত ক্যাশআউট' : '24/7 Live Casino' }}</div>
                     </div>
@@ -556,7 +556,7 @@
                     @elseif(isset($announcement) && $announcement)
                         <span class="ticker-item"><i class="fa-solid fa-volume-high text-amber-400 mr-1.5"></i>{{ ($locale ?? 'bn') == 'bn' ? ($announcement->text_bn ?? '') : ($announcement->text_en ?? '') }}</span>
                     @else
-                        <span class="ticker-item"><i class="fa-solid fa-volume-high text-amber-400 mr-1.5"></i>{{ ($locale ?? 'bn') == 'bn' ? 'Lak44-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, সর্বোচ্চ নিরাপত্তা ও ২৪/৭ লাইভ সাপোর্ট উপভোগ করুন।' : 'Welcome to Lak44! Enjoy premium gaming, 24/7 support & instant cashout.' }}</span>
+                        <span class="ticker-item"><i class="fa-solid fa-volume-high text-amber-400 mr-1.5"></i>{{ ($locale ?? 'bn') == 'bn' ? '{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }}-এ স্বাগতম! সেরা গেমিং অভিজ্ঞতা, সর্বোচ্চ নিরাপত্তা ও ২৪/৭ লাইভ সাপোর্ট উপভোগ করুন।' : 'Welcome to {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }}! Enjoy premium gaming, 24/7 support & instant cashout.' }}</span>
                     @endif
                 </div>
             </div>
@@ -935,7 +935,7 @@
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>{{ ($locale ?? 'bn') == 'bn' ? 'লবি' : 'Lobby' }}</span>
                 </button>
-                <div class="viewport-game-title" id="viewportActiveGameTitle">Lak44 Game</div>
+                <div class="viewport-game-title" id="viewportActiveGameTitle">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Game</div>
             </div>
             <div class="viewport-right">
                 <div class="viewport-balance-chip" id="viewportPlayerBalanceChip">
@@ -1010,7 +1010,7 @@
                 </div>
                 <div class="cyber-loader-chip">
                     <span class="cyber-pulse-dot"></span>
-                    <span>LAK44 CLOUD ENGINE</span>
+                    <span>{{ strtoupper(\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} CLOUD ENGINE</span>
                 </div>
                 <h3 id="launchGameTitle" class="cyber-game-title">গেম চালু হচ্ছে...</h3>
                 <div class="cyber-status-box">
@@ -1435,7 +1435,7 @@
 
     function toggleLocalFavorite(gameId, btnElement) {
         try {
-            let favs = JSON.parse(localStorage.getItem('lak44_favorite_games') || '[]');
+            let favs = JSON.parse(localStorage.getItem('app_favorite_games') || '[]');
             if (favs.includes(gameId)) {
                 favs = favs.filter(id => id !== gameId);
                 btnElement.classList.remove('active');
@@ -1445,7 +1445,7 @@
                 btnElement.classList.add('active');
                 if (btnElement.querySelector('i')) btnElement.querySelector('i').style.color = '#ef4444';
             }
-            localStorage.setItem('lak44_favorite_games', JSON.stringify(favs));
+            localStorage.setItem('app_favorite_games', JSON.stringify(favs));
         } catch(e) {}
     }
 

@@ -327,8 +327,8 @@ export default function FreeSpinWheelModal({
       background: 'linear-gradient(180deg, #0f172a 0%, #020617 100%)',
       color: '#ffffff',
       customClass: {
-        popup: 'lak44-swal-popup',
-        confirmButton: 'lak44-swal-btn',
+        popup: 'app-swal-popup',
+        confirmButton: 'app-swal-btn',
       },
     }).then((result) => {
       if (result.isConfirmed) {
@@ -386,8 +386,8 @@ export default function FreeSpinWheelModal({
       confirmButtonText: isBn ? 'দারুণ! ঠিক আছে' : 'Awesome, Got It!',
       confirmButtonColor: '#f59e0b',
       customClass: {
-        popup: 'lak44-swal-popup',
-        confirmButton: 'lak44-swal-btn',
+        popup: 'app-swal-popup',
+        confirmButton: 'app-swal-btn',
       },
       buttonsStyling: true,
       allowOutsideClick: false,
@@ -430,8 +430,8 @@ export default function FreeSpinWheelModal({
         background: 'linear-gradient(180deg, #0f172a 0%, #020617 100%)',
         color: '#ffffff',
         customClass: {
-          popup: 'lak44-swal-popup',
-          confirmButton: 'lak44-swal-btn',
+          popup: 'app-swal-popup',
+          confirmButton: 'app-swal-btn',
         },
       });
       return;
@@ -550,7 +550,7 @@ export default function FreeSpinWheelModal({
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         boxSizing: 'border-box',
-        animation: 'lak44FadeIn 0.25s ease-out',
+        animation: 'appFadeIn 0.25s ease-out',
       }}
     >
       {/* Canvas Confetti layer */}

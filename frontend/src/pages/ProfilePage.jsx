@@ -49,17 +49,17 @@ export default function ProfilePage() {
   // Unread badge tracking for Transactions & Betting History (persisted per user)
   const [seenTxCount, setSeenTxCount] = useState(() => {
     if (!user?.id) return 0;
-    return parseInt(localStorage.getItem(`lak44_seen_tx_count_${user.id}`) || '0', 10);
+    return parseInt(localStorage.getItem(`app_seen_tx_count_${user.id}`) || '0', 10);
   });
   const [seenBetCount, setSeenBetCount] = useState(() => {
     if (!user?.id) return 0;
-    return parseInt(localStorage.getItem(`lak44_seen_bet_count_${user.id}`) || '0', 10);
+    return parseInt(localStorage.getItem(`app_seen_bet_count_${user.id}`) || '0', 10);
   });
 
   useEffect(() => {
     if (user?.id) {
-      setSeenTxCount(parseInt(localStorage.getItem(`lak44_seen_tx_count_${user.id}`) || '0', 10));
-      setSeenBetCount(parseInt(localStorage.getItem(`lak44_seen_bet_count_${user.id}`) || '0', 10));
+      setSeenTxCount(parseInt(localStorage.getItem(`app_seen_tx_count_${user.id}`) || '0', 10));
+      setSeenBetCount(parseInt(localStorage.getItem(`app_seen_bet_count_${user.id}`) || '0', 10));
     }
   }, [user?.id]);
 
@@ -86,7 +86,7 @@ export default function ProfilePage() {
   const markTransactionsSeen = () => {
     const total = (profileData?.transactions || []).filter((tx) => !isBetRelated(tx)).length;
     if (user?.id) {
-      localStorage.setItem(`lak44_seen_tx_count_${user.id}`, String(total));
+      localStorage.setItem(`app_seen_tx_count_${user.id}`, String(total));
       setSeenTxCount(total);
     }
   };
@@ -100,7 +100,7 @@ export default function ProfilePage() {
       return ['win', 'loss', 'lose', 'won', 'settled'].includes(s) || winAmt > 0 || betAmt > 0;
     }).length;
     if (user?.id) {
-      localStorage.setItem(`lak44_seen_bet_count_${user.id}`, String(total));
+      localStorage.setItem(`app_seen_bet_count_${user.id}`, String(total));
       setSeenBetCount(total);
     }
   };
@@ -1011,7 +1011,7 @@ export default function ProfilePage() {
 
           {/* 8. Live Support */}
           <a
-            href={support.live_support_url || 'https://t.me/lak44_support'}
+            href={support.live_support_url || '#'}
             target="_blank"
             rel="noreferrer"
             className="profile-action-tile"
@@ -1028,7 +1028,7 @@ export default function ProfilePage() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' }}>
           {/* 9. Telegram Support */}
           <a
-            href={support.telegram_link || support.live_support_url || 'https://t.me/lak44_support'}
+            href={support.telegram_link || support.live_support_url || '#'}
             target="_blank"
             rel="noreferrer"
             className="profile-action-tile"

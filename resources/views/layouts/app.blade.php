@@ -1,9 +1,9 @@
 @php
     $siteFavicon = \App\Models\Setting::get('favicon') ?: \App\Models\Setting::get('site_favicon');
-    $siteName = \App\Models\Setting::get('site_name', 'LAK44');
+    $siteName = (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform'));
     $seoTitle = \App\Models\Setting::get('site_title') ?: ($siteName . ' - সেরা অনলাইন গেমিং ও লাইভ ক্যাসিনো প্ল্যাটফর্ম | Official Site');
     $seoDescription = \App\Models\Setting::get('site_description') ?: '🔥 সবচেয়ে উত্তেজনাকর গেমিং অভিজ্ঞতা এখন এক ক্লিকেই! 🔥 আপনার প্রিয় গেমগুলো যেমন— Mega Wheel, Super Ace, Crazy Time, Coin Toss এবং আরও অনেক রোমাঞ্চকর গেম উপভোগ করতে আজই ভিজিট করুন';
-    $seoKeywords = \App\Models\Setting::get('site_keywords') ?: 'LAK44, lak44.com, Mega Wheel, Super Ace, Crazy Time, Coin Toss, অনলাইন গেমিং, লাইভ ক্যাসিনো, স্লট গেম, বাংলাদেশ অনলাইন ক্যাসিনো, Best Online Casino Bangladesh';
+    $seoKeywords = \App\Models\Setting::get('site_keywords') ?: 'Mega Wheel, Super Ace, Crazy Time, Coin Toss, অনলাইন গেমিং, লাইভ ক্যাসিনো, স্লট গেম, বাংলাদেশ অনলাইন ক্যাসিনো, Best Online Casino Bangladesh';
     $themePrimary = \App\Models\Setting::get('theme_primary_color', '#ffd700');
     $themeSecondary = \App\Models\Setting::get('theme_secondary_color', '#ff8008');
     $themeBg = \App\Models\Setting::get('theme_bg_color', '#070b18');
@@ -119,7 +119,7 @@ s0.parentNode.insertBefore(s1,s0);
     <script>
         (function() {
             try {
-                var initialMode = localStorage.getItem('lak44_theme_mode') || '{{ $playerMode ?? 'dark' }}';
+                var initialMode = localStorage.getItem('app_theme_mode') || '{{ $playerMode ?? 'dark' }}';
                 document.documentElement.setAttribute('data-theme', initialMode);
             } catch(e) {}
         })();
@@ -131,7 +131,7 @@ s0.parentNode.insertBefore(s1,s0);
                 document.body.setAttribute('data-theme', mode);
             }
             try {
-                localStorage.setItem('lak44_theme_mode', mode);
+                localStorage.setItem('app_theme_mode', mode);
             } catch(e) {}
 
             document.querySelectorAll('[data-theme-mode]').forEach(function(btn) {
@@ -161,7 +161,7 @@ s0.parentNode.insertBefore(s1,s0);
 
         document.addEventListener('DOMContentLoaded', function() {
             try {
-                var currentMode = localStorage.getItem('lak44_theme_mode') || '{{ $playerMode ?? 'dark' }}';
+                var currentMode = localStorage.getItem('app_theme_mode') || '{{ $playerMode ?? 'dark' }}';
                 window.setPlayerTheme(currentMode, false);
             } catch(e) {}
         });
@@ -3281,17 +3281,17 @@ s0.parentNode.insertBefore(s1,s0);
             var isAppInterior = (function() {
                 if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
                 if (window.navigator && window.navigator.standalone === true) return true;
-                if (/wv|MobileApp|lak44App|ReactNativeWebView/i.test(navigator.userAgent)) return true;
+                if (/wv|MobileApp|CustomApp|ReactNativeWebView/i.test(navigator.userAgent)) return true;
                 if (document.referrer && document.referrer.includes('android-app://')) return true;
-                if (new URLSearchParams(window.location.search).get('app') === '1' || sessionStorage.getItem('lak44_is_app') === 'true') return true;
+                if (new URLSearchParams(window.location.search).get('app') === '1' || sessionStorage.getItem('app_is_app') === 'true') return true;
                 return false;
             })();
             var serverClosed = @json((bool)$topBannerClosedInSession);
-            if (isAppInterior || serverClosed || sessionStorage.getItem('lak44_top_banner_closed') === 'true') {
+            if (isAppInterior || serverClosed || sessionStorage.getItem('app_top_banner_closed') === 'true') {
                 var b = document.getElementById('top-download-banner');
                 if (b) { b.style.display = 'none'; }
             } else {
-                sessionStorage.removeItem('lak44_top_banner_closed');
+                sessionStorage.removeItem('app_top_banner_closed');
             }
         })();
     </script>
@@ -3305,11 +3305,11 @@ s0.parentNode.insertBefore(s1,s0);
         <a href="{{ route('home') }}" class="logo">
             @php $siteLogo = \App\Models\Setting::get('site_logo'); @endphp
             @if(!empty($siteLogo))
-                <img src="{{ asset(ltrim($siteLogo, '/')) }}" alt="{{ \App\Models\Setting::get('site_name', 'LAK44') }}" width="130" height="34" fetchpriority="high">
+                <img src="{{ asset(ltrim($siteLogo, '/')) }}" alt="{{ (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }}" width="130" height="34" fetchpriority="high">
             @else
                 <picture>
                     <source srcset="{{ asset('images/logo.webp') }}" type="image/webp">
-                    <img src="{{ asset('images/logo.png') }}" alt="{{ \App\Models\Setting::get('site_name', 'LAK44') }}" width="130" height="34" fetchpriority="high">
+                    <img src="{{ asset('images/logo.png') }}" alt="{{ (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }}" width="130" height="34" fetchpriority="high">
                 </picture>
             @endif
         </a>
@@ -3569,7 +3569,7 @@ s0.parentNode.insertBefore(s1,s0);
             if (banner) {
                 banner.style.display = 'none';
             }
-            sessionStorage.setItem('lak44_top_banner_closed', 'true');
+            sessionStorage.setItem('app_top_banner_closed', 'true');
             fetch('{{ route("banner.close") }}', {
                 method: 'POST',
                 headers: {
@@ -3702,9 +3702,9 @@ s0.parentNode.insertBefore(s1,s0);
     <!-- Progressive Web App (PWA) Floating Quick Banner -->
     <div id="pwaFloatingBanner" class="pwa-floating-banner" style="display: none;">
         <div class="pwa-banner-content">
-            <img src="{{ asset('images/pwa-icon-192.png') }}" alt="LAK44 App" class="pwa-banner-icon">
+            <img src="{{ asset('images/pwa-icon-192.png') }}" alt="{{ \App\Models\Setting::get("site_name") ?: config("app.name", "Platform") }} App" class="pwa-banner-icon">
             <div class="pwa-banner-text">
-                <div class="pwa-banner-title">LAK44 Official App</div>
+                <div class="pwa-banner-title">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Official App</div>
                 <div class="pwa-banner-sub">{{ session('locale', 'bn') == 'bn' ? 'ইনস্ট্যান্ট প্লে ও হাই-স্পিড গেমিং' : 'Instant Play & High-Speed Gaming' }}</div>
             </div>
         </div>
@@ -3722,9 +3722,9 @@ s0.parentNode.insertBefore(s1,s0);
             <button class="modal-close-btn" onclick="closePwaModal()">&times;</button>
             <div style="text-align: center; margin-bottom: 12px;">
                 <div class="pwa-modal-logo-wrap">
-                    <img src="{{ asset('images/pwa-icon-192.png') }}" alt="Lak44 App" class="pwa-modal-logo">
+                    <img src="{{ asset('images/pwa-icon-192.png') }}" alt="{{ \App\Models\Setting::get("site_name") ?: config("app.name", "Platform") }} App" class="pwa-modal-logo">
                 </div>
-                <h3 style="color:#ffd700; margin-top: 10px; font-size: 20px; font-weight: 800;">LAK44 Web App (PWA)</h3>
+                <h3 style="color:#ffd700; margin-top: 10px; font-size: 20px; font-weight: 800;">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Web App (PWA)</h3>
                 <p style="color:#94a3b8; font-size: 12.5px; margin-top: 4px;">{{ session('locale', 'bn') == 'bn' ? 'ব্রাউজার ছাড়াই অফিশিয়াল ওয়েব অ্যাপ ইন্সটল করুন' : 'Install official web app directly to your device home screen' }}</p>
             </div>
 
@@ -3829,7 +3829,7 @@ s0.parentNode.insertBefore(s1,s0);
             deferredPwaPrompt = e;
             
             // Show floating PWA banner if not dismissed by user
-            if (!localStorage.getItem('lak44_pwa_banner_dismissed') && !isPwaStandalone()) {
+            if (!localStorage.getItem('app_pwa_banner_dismissed') && !isPwaStandalone()) {
                 setTimeout(function() {
                     const banner = document.getElementById('pwaFloatingBanner');
                     if (banner) {
@@ -3851,7 +3851,7 @@ s0.parentNode.insertBefore(s1,s0);
                     Swal.fire({
                         icon: 'success',
                         title: '{{ session("locale", "bn") == "bn" ? "অ্যাপ সক্রিয় রয়েছে" : "App Installed" }}',
-                        text: '{{ session("locale", "bn") == "bn" ? "আপনি ইতিমধ্যেই LAK44 অফিশিয়াল অ্যাপ ব্যবহার করছেন!" : "You are already using the official LAK44 Web App!" }}',
+                        text: @json(session("locale", "bn") == "bn" ? ("আপনি ইতিমধ্যেই " . $siteName . " অফিশিয়াল অ্যাপ ব্যবহার করছেন!") : ("You are already using the official " . $siteName . " Web App!")),
                         customClass: { popup: 'swal2-dark-popup' }
                     });
                 } else {
@@ -3922,7 +3922,7 @@ s0.parentNode.insertBefore(s1,s0);
             if (banner) {
                 banner.style.display = 'none';
             }
-            localStorage.setItem('lak44_pwa_banner_dismissed', 'true');
+            localStorage.setItem('app_pwa_banner_dismissed', 'true');
         };
 
         window.togglePasswordVisibility = function(inputId, btn) {
@@ -3947,7 +3947,7 @@ s0.parentNode.insertBefore(s1,s0);
                 Swal.fire({
                     icon: 'success',
                     title: '{{ session("locale", "bn") == "bn" ? "অভিনন্দন!" : "Congratulations!" }}',
-                    text: '{{ session("locale", "bn") == "bn" ? "LAK44 অ্যাপ সফলভাবে আপনার ডিভাইসে ইন্সটল হয়েছে!" : "LAK44 App has been successfully installed on your device!" }}',
+                    text: @json(session("locale", "bn") == "bn" ? ($siteName . " অ্যাপ সফলভাবে আপনার ডিভাইসে ইন্সটল হয়েছে!") : ($siteName . " App has been successfully installed on your device!")),
                     customClass: { popup: 'swal2-dark-popup' }
                 });
             }

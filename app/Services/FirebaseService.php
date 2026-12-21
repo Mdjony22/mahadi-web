@@ -315,7 +315,7 @@ class FirebaseService
                                     'icon' => $resolvedIcon,
                                     'badge' => $resolvedIcon,
                                     'requireInteraction' => true,
-                                    'tag' => 'lak44-' . time(),
+                                    'tag' => 'app-' . time(),
                                 ],
                             ],
                             'android' => [

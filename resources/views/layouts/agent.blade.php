@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Agent Portal') - {{ \App\Models\Setting::get('site_name', 'Lak44') }} Master Agent</title>
+    <title>@yield('title', 'Agent Portal') - {{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Master Agent</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -164,7 +164,7 @@
             <!-- Sidebar Footer -->
             <div class="p-4 bg-slate-950 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
                 <div>
-                    <div class="font-semibold text-white">Lak44 Master Agent</div>
+                    <div class="font-semibold text-white">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Master Agent</div>
                     <div>Rate: {{ $agentCommissionRate }}% Commission</div>
                 </div>
                 <a href="{{ route('home') }}" class="px-2 py-1 bg-blue-500/20 text-blue-400 hover:bg-blue-500 hover:text-white rounded transition font-bold">Main Site</a>

@@ -39,7 +39,7 @@
     border: '{{ $settings['theme_border_color'] ?? '#334155' }}',
     accent: '{{ $settings['theme_accent_color'] ?? '#00ffcc' }}',
     defaultMode: '{{ $settings['theme_default_mode'] ?? 'default' }}',
-    siteName: '{{ $settings['site_name'] ?? config('app.name', 'Lak44') }}',
+    siteName: '{{ $settings['site_name'] ?? config('app.name', 'Platform') }}',
     applyPreset(p, s, b, sf, t, m, bd, a) {
         this.primary = p;
         this.secondary = s;
@@ -243,7 +243,7 @@
                                     <img :src="siteLogoPreview" alt="Main Logo" class="max-h-20 max-w-full object-contain filter drop-shadow">
                                 </template>
                                 <template x-if="!siteLogoPreview">
-                                    <div class="text-amber-400 font-black text-xl tracking-wider">{{ strtoupper($settings['site_name'] ?? config('app.name', 'Lak44')) }}</div>
+                                    <div class="text-amber-400 font-black text-xl tracking-wider">{{ strtoupper($settings['site_name'] ?? config('app.name', 'Platform')) }}</div>
                                 </template>
                             </div>
                             
@@ -354,7 +354,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">Site / Platform Name</label>
-                            <input type="text" name="site_name" x-model="siteName" value="{{ $settings['site_name'] ?? config('app.name', 'Lak44') }}" required
+                            <input type="text" name="site_name" x-model="siteName" value="{{ $settings['site_name'] ?? config('app.name', 'Platform') }}" required
                                 class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
                         </div>
                         <div>
@@ -364,7 +364,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">Logo Text (Fallback)</label>
-                            <input type="text" name="logo_text" value="{{ $settings['logo_text'] ?? strtoupper(config('app.name', 'Lak44')) }}"
+                            <input type="text" name="logo_text" value="{{ $settings['logo_text'] ?? strtoupper(config('app.name', 'Platform')) }}"
                                 class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
                         </div>
                         <div>
@@ -383,7 +383,7 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">Site SEO Title (গুগল সার্চ ও ব্রাউজার ট্যাব টাইটেল)</label>
-                            <input type="text" name="site_title" value="{{ $settings['site_title'] ?? (config('app.name', 'Lak44') . ' - সেরা অনলাইন গেমিং ও লাইভ ক্যাসিনো প্ল্যাটফর্ম | Official Site') }}"
+                            <input type="text" name="site_title" value="{{ $settings['site_title'] ?? (config('app.name', 'Platform') . ' - সেরা অনলাইন গেমিং ও লাইভ ক্যাসিনো প্ল্যাটফর্ম | Official Site') }}"
                                 class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
                         <div>
@@ -394,7 +394,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1.5">Meta Keywords (ট্যাগসমূহ - কমা দিয়ে আলাদা করুন)</label>
-                            <input type="text" name="site_keywords" value="{{ $settings['site_keywords'] ?? 'Lak44, lak44.com, Mega Wheel, Super Ace, Crazy Time, Coin Toss, অনলাইন গেমিং, লাইভ ক্যাসিনো, স্লট গেম, বাংলাদেশ অনলাইন ক্যাসিনো, Best Online Casino Bangladesh' }}"
+                            <input type="text" name="site_keywords" value="{{ $settings['site_keywords'] ?? 'Mega Wheel, Super Ace, Crazy Time, Coin Toss, অনলাইন গেমিং, লাইভ ক্যাসিনো, স্লট গেম, বাংলাদেশ অনলাইন ক্যাসিনো, Best Online Casino Bangladesh' }}"
                                 class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-400">
                         </div>
                     </div>
@@ -559,7 +559,7 @@
                                 <div style="background: #ffd700;" class="rounded-xl px-3 py-2 flex items-center justify-between text-slate-950 shadow">
                                     <div class="flex items-center gap-2 font-black text-xs">
                                         <i class="fa-solid fa-bars text-sm"></i>
-                                        <span class="font-extrabold tracking-wider" x-text="siteName || '{{ strtoupper(config('app.name', 'Lak44')) }}'"></span>
+                                        <span class="font-extrabold tracking-wider" x-text="siteName || '{{ strtoupper(config('app.name', 'Platform')) }}'"></span>
                                     </div>
                                     <div :style="`border-color: ${primary};`" class="bg-slate-950 text-white px-2.5 py-1 rounded-full border flex items-center gap-1.5 text-[11px] font-mono shadow-sm">
                                         <span :style="`color: ${accent};`" class="font-black">৳ 5,420.00</span>
@@ -639,7 +639,7 @@
                             <i class="fa-brands fa-telegram text-sky-400 text-sm"></i>
                             <span>Live Support URL (Telegram / WhatsApp / LiveChat)</span>
                         </label>
-                        <input type="url" name="live_support_url" value="{{ $settings['live_support_url'] ?? 'https://t.me/lak44_support' }}" required
+                        <input type="url" name="live_support_url" value="{{ $settings['live_support_url'] ?? '' }}" required
                             class="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-bold text-gray-900 dark:text-white rounded-xl p-3 focus:ring-2 focus:ring-amber-400 focus:outline-none">
                         <span class="text-[11px] text-gray-500 dark:text-slate-400 block">The target link triggered when players click Floating Support or Live Chat buttons.</span>
                     </div>
@@ -664,7 +664,7 @@
                             </label>
                             <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">PLAYER APP</span>
                         </div>
-                        <input type="url" name="app_download_url" value="{{ $settings['app_download_url'] ?? '#' }}" required placeholder="https://lak44.com/download/app.apk"
+                        <input type="url" name="app_download_url" value="{{ $settings['app_download_url'] ?? '#' }}" required placeholder="https://yourdomain.com/download/app.apk"
                             class="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-bold font-mono text-gray-900 dark:text-white rounded-xl p-3 focus:ring-2 focus:ring-amber-400 focus:outline-none">
                         <span class="text-[11px] text-gray-500 dark:text-slate-400 block">খেলোয়াড়দের (Players) জন্য প্রধান মোবাইল অ্যাপ্লিকেশন ডাউনলোড লিংক।</span>
                     </div>
@@ -678,7 +678,7 @@
                             </label>
                             <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">REFERRAL APP</span>
                         </div>
-                        <input type="url" name="referral_app_download_url" value="{{ $settings['referral_app_download_url'] ?? '' }}" placeholder="https://lak44.com/download/referral-app.apk"
+                        <input type="url" name="referral_app_download_url" value="{{ $settings['referral_app_download_url'] ?? '' }}" placeholder="https://yourdomain.com/download/referral-app.apk"
                             class="w-full bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-bold font-mono text-gray-900 dark:text-white rounded-xl p-3 focus:ring-2 focus:ring-amber-400 focus:outline-none">
                         <span class="text-[11px] text-gray-500 dark:text-slate-400 block">রেফারেল পার্টনারদের জন্য স্বতন্ত্র কাস্টম অ্যাপ ডাউনলোড লিংক।</span>
                     </div>

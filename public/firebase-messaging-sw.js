@@ -21,7 +21,7 @@ if (swFirebaseConfig && swFirebaseConfig.apiKey && swFirebaseConfig.projectId) {
   messaging.onBackgroundMessage((payload) => {
     console.log('[firebase-messaging-sw.js] Received background push message: ', payload);
 
-    const notificationTitle = payload.notification?.title || payload.data?.title || 'LAK44 Notice';
+    const notificationTitle = payload.notification?.title || payload.data?.title || 'Platform Notice';
     const notificationBody = payload.notification?.body || payload.data?.body || '';
     const clickUrl = payload.webpush?.fcm_options?.link || payload.data?.click_action || payload.data?.link || '/';
 
@@ -32,7 +32,7 @@ if (swFirebaseConfig && swFirebaseConfig.apiKey && swFirebaseConfig.projectId) {
       image: payload.notification?.image || payload.data?.image || undefined,
       vibrate: [300, 100, 300],
       requireInteraction: true,
-      tag: payload.data?.tag || ('lak44-push-' + (payload.data?.time || Date.now())),
+      tag: payload.data?.tag || ('app-push-' + (payload.data?.time || Date.now())),
       data: {
         url: clickUrl
       }

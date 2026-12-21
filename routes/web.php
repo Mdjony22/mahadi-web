@@ -183,15 +183,17 @@ $servePlayerSpa = function (\Illuminate\Http\Request $request) {
             ], $publicData);
 
             $jsonBootstrap = json_encode($bootstrapPayload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
-            $injectedScript = '<script id="lak44-preboot">window.__INITIAL_DATA__ = ' . $jsonBootstrap . ';</script>';
+            $injectedScript = '<script id="app-preboot">window.__INITIAL_DATA__ = ' . $jsonBootstrap . ';</script>';
 
-            // Dynamically apply site_name and favicon from Admin Settings across HTML title, meta tags, and JSON-LD
-            $dynSiteName = e($publicData['settings']['site_name'] ?? 'Lak44');
+            // Dynamically apply site_name, app_url, and favicon from Admin Settings / .env across HTML title, meta tags, and JSON-LD
+            $dynSiteName = e($publicData['settings']['site_name'] ?? config('app.name', 'Platform'));
+            $dynAppUrl = e(rtrim((string) (config('app.url') ?: url('/')), '/'));
             $dynFavicon = trim((string) ($publicData['settings']['site_favicon'] ?? ''));
-            if ($dynSiteName !== '' && $dynSiteName !== 'Lak44') {
-                $html = str_replace('Lak44', $dynSiteName, $html);
-                $html = str_replace('LAK44', strtoupper($dynSiteName), $html);
+            if ($dynSiteName !== '') {
+                $html = str_replace('__APP_NAME__', $dynSiteName, $html);
+                $html = str_replace('__APP_NAME_UPPER__', strtoupper($dynSiteName), $html);
             }
+            $html = str_replace('__APP_URL__', $dynAppUrl, $html);
             if ($dynFavicon !== '' && $dynFavicon !== '/favicon.ico') {
                 $safeFav = e($dynFavicon);
                 $html = str_replace('href="/favicon.ico"', 'href="' . $safeFav . '"', $html);

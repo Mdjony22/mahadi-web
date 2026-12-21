@@ -8,7 +8,7 @@
     @php
         $adminAuthUser = Auth::guard('admin')->user() ?? Auth::user();
         $adminFavicon = \App\Models\Setting::get('favicon') ?: \App\Models\Setting::get('site_favicon');
-        $adminSiteName = \App\Models\Setting::get('site_name', 'Lak44');
+        $adminSiteName = \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform');
     @endphp
     <title>@yield('title', 'Admin Panel') - {{ $adminSiteName }} Enterprise Dashboard</title>
     @if(!empty($adminFavicon))
@@ -324,7 +324,7 @@
             <!-- Sidebar Footer -->
             <div class="p-4 bg-slate-950 border-t border-slate-800 text-xs text-gray-400 flex items-center justify-between">
                 <div>
-                    <div class="font-semibold text-white">Lak44 v2.5 Pro</div>
+                    <div class="font-semibold text-white">{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} v2.5 Pro</div>
                     <div>Laravel 12 • PHP 8.3</div>
                 </div>
                 <a href="{{ route('home') }}" target="_blank" class="px-2 py-1 bg-amber-400/20 text-amber-400 hover:bg-amber-400 hover:text-black rounded transition font-bold">Front</a>

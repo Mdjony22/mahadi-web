@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ \App\Models\Setting::get('site_name', 'Lak44') }} Admin - Games Management</title>
+    <title>{{ \App\Models\Setting::get('site_name') ?: config('app.name', 'Platform') }} Admin - Games Management</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body { background: #0f172a; color: #f8fafc; display: flex; min-height: 100vh; }
@@ -22,7 +22,7 @@
 </head>
 <body>
     <div class="sidebar">
-        <h2><i class="fa-solid fa-bolt text-amber-400"></i> LAK44 ADMIN</h2>
+        <h2><i class="fa-solid fa-bolt text-amber-400"></i> {{ strtoupper(\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} ADMIN</h2>
         <a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-pie me-2"></i> Overview Dashboard</a>
         <a href="{{ route('admin.users') }}"><i class="fa-solid fa-users me-2"></i> User Management</a>
         <a href="{{ route('admin.deposits') }}"><i class="fa-solid fa-credit-card me-2"></i> Deposit Center</a>

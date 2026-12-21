@@ -86,7 +86,7 @@ class AdminPromotionController extends Controller
 
         ActivityLog::log('Promotion Created', "Admin created new promotion: {$promotion->title_en}", 'admin', Auth::guard('admin')->id(), Auth::guard('admin')->user()->name ?? 'Admin');
 
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->back()->with('success', 'নতুন প্রমোশন সফলভাবে যুক্ত করা হয়েছে!');
     }
@@ -134,7 +134,7 @@ class AdminPromotionController extends Controller
 
         ActivityLog::log('Promotion Updated', "Admin updated promotion: {$promotion->title_en}", 'admin', Auth::guard('admin')->id(), Auth::guard('admin')->user()->name ?? 'Admin');
 
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->back()->with('success', 'প্রমোশন সফলভাবে হালনাগাদ করা হয়েছে!');
     }
@@ -147,7 +147,7 @@ class AdminPromotionController extends Controller
 
         ActivityLog::log('Promotion Status Toggled', "Admin toggled promotion status for #{$promotion->id} to " . ($promotion->is_active ? 'Active' : 'Inactive'), 'admin', Auth::guard('admin')->id(), Auth::guard('admin')->user()->name ?? 'Admin');
 
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->back()->with('success', "প্রমোশন স্ট্যাটাস " . ($promotion->is_active ? 'সক্রিয়' : 'নিষ্ক্রিয়') . " করা হয়েছে।");
     }
@@ -160,7 +160,7 @@ class AdminPromotionController extends Controller
 
         ActivityLog::log('Promotion Deleted', "Admin deleted promotion: {$title}", 'admin', Auth::guard('admin')->id(), Auth::guard('admin')->user()->name ?? 'Admin');
 
-        \Illuminate\Support\Facades\Cache::forget('lak44_public_catalog_bootstrap_v2');
+        \Illuminate\Support\Facades\Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->back()->with('success', 'প্রমোশনটি সফলভাবে মুছে ফেলা হয়েছে।');
     }

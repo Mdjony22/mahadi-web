@@ -7,7 +7,7 @@ export default function TopBanner() {
   const { initData } = useAuth();
   const { t } = useLang();
   const [closed, setClosed] = useState(() => {
-    return sessionStorage.getItem('lak44_top_banner_closed') === 'true';
+    return sessionStorage.getItem('app_top_banner_closed') === 'true';
   });
 
   // Check if running in App Interior / Standalone / WebView mode
@@ -15,9 +15,9 @@ export default function TopBanner() {
     if (typeof window === 'undefined') return false;
     if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
     if (window.navigator && window.navigator.standalone === true) return true;
-    if (/wv|MobileApp|lak44App|ReactNativeWebView/i.test(navigator.userAgent)) return true;
+    if (/wv|MobileApp|CustomApp|ReactNativeWebView/i.test(navigator.userAgent)) return true;
     if (document.referrer && document.referrer.includes('android-app://')) return true;
-    if (new URLSearchParams(window.location.search).get('app') === '1' || sessionStorage.getItem('lak44_is_app') === 'true') return true;
+    if (new URLSearchParams(window.location.search).get('app') === '1' || sessionStorage.getItem('app_is_app') === 'true') return true;
     return false;
   })();
 
@@ -25,7 +25,7 @@ export default function TopBanner() {
 
   const handleClose = () => {
     setClosed(true);
-    sessionStorage.setItem('lak44_top_banner_closed', 'true');
+    sessionStorage.setItem('app_top_banner_closed', 'true');
     api.closeBanner().catch(() => {});
   };
 

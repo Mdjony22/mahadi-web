@@ -452,7 +452,7 @@ class TelegramService
 
         $now = now()->setTimezone('Asia/Dhaka')->format('d M Y, h:i:s A');
 
-        $siteName = strtoupper((string) (Setting::get('site_name') ?: config('app.name', 'Lak44')));
+        $siteName = strtoupper((string) (Setting::get('site_name') ?: config('app.name', 'Platform')));
         $message = "🧪 <b>{$siteName} TELEGRAM ALERT TEST</b>\n"
                  . "━━━━━━━━━━━━━━━━━━━━━\n"
                  . "✅ <b>Connection Status:</b> <b>SUCCESSFUL</b>\n"

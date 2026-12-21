@@ -101,7 +101,7 @@ class AdminStaffController extends Controller
                 'name' => $request->name,
                 'username' => $request->username,
                 'phone' => $request->phone,
-                'email' => $request->email ?? ($request->username . '@lak44.com'),
+                'email' => $request->email ?? ($request->username . '@' . (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'example.com')),
                 'password' => Hash::make($request->password),
                 'security_pin' => Hash::make('1234'),
                 'role' => $adminRole,

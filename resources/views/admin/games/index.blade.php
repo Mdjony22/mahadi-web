@@ -559,7 +559,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-700 dark:text-slate-300 mb-1">Software Provider</label>
-                        <input type="text" name="provider" value="Lak44 Gaming" placeholder="e.g. Pragmatic, PG Soft" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <input type="text" name="provider" value="{{ (\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) . ' Gaming' }}" placeholder="e.g. Pragmatic, PG Soft" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
                     </div>
 
                     <div>

@@ -4444,7 +4444,7 @@ svg {
     z-index: 90;
     border: 2px solid #ffd700;
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-    animation: lak44SpinPulse 3s infinite ease-in-out;
+    animation: appSpinPulse 3s infinite ease-in-out;
 }
 
 .floating-spin-btn:hover {
@@ -4478,7 +4478,7 @@ svg {
     text-transform: uppercase;
 }
 
-@keyframes lak44SpinPulse {
+@keyframes appSpinPulse {
     0%, 100% {
         box-shadow: 0 4px 16px rgba(220, 38, 38, 0.5), 0 0 12px rgba(245, 158, 11, 0.5);
     }
@@ -4489,7 +4489,7 @@ svg {
 }
 
 /* SweetAlert2 Luxury Modal Overrides */
-.lak44-swal-popup {
+.app-swal-popup {
     border: 1.5px solid rgba(245, 158, 11, 0.5) !important;
     border-radius: 24px !important;
     padding: 24px !important;
@@ -4497,7 +4497,7 @@ svg {
     font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif !important;
 }
 
-.lak44-swal-btn {
+.app-swal-btn {
     border-radius: 12px !important;
     font-weight: 900 !important;
     font-size: 13px !important;

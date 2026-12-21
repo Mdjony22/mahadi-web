@@ -9,7 +9,7 @@ export default function Navbar({ onToggleSidebar }) {
   const navigate = useNavigate();
 
   const siteLogo = initData?.settings?.site_logo || '/images/logo.png';
-  const siteName = initData?.settings?.site_name || 'LAK44';
+  const siteName = initData?.settings?.site_name || 'Platform';
 
   const balance = user ? (user.balance ?? 0.00) : 0.00;
   const formattedBalance = `৳ ${Number(balance).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

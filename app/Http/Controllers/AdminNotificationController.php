@@ -172,7 +172,7 @@ class AdminNotificationController extends Controller
             }
         }
 
-        Cache::forget('lak44_public_catalog_bootstrap_v2');
+        Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->route('admin.notifications.index', ['tab' => 'firebase'])
             ->with('success', 'ফায়ারবেস পুশ কনফিগারেশন সফলভাবে সেভ করা হয়েছে।');
@@ -260,7 +260,7 @@ class AdminNotificationController extends Controller
             Setting::set('pause_notification_updated_at', time());
         }
 
-        Cache::forget('lak44_public_catalog_bootstrap_v2');
+        Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->route('admin.notifications.index', ['tab' => 'inapp'])
             ->with('success', 'ওয়েবসাইট এন্ট্রি পপআপ ও ইন-অ্যাপ নোটিশ সফলভাবে আপডেট করা হয়েছে।');
@@ -296,7 +296,7 @@ class AdminNotificationController extends Controller
         // Dispatch real Firebase Push too!
         FirebaseService::broadcastPush($title, $message, $link);
 
-        Cache::forget('lak44_public_catalog_bootstrap_v2');
+        Cache::forget('public_catalog_bootstrap_v2');
 
         return redirect()->route('admin.notifications.index')->with('success', 'নোটিফিকেশন সফলভাবে সেভ ও সম্প্রচার করা হয়েছে।');
     }
@@ -318,7 +318,7 @@ class AdminNotificationController extends Controller
             Setting::set('pause_notification_enabled', '0');
         }
 
-        Cache::forget('lak44_public_catalog_bootstrap_v2');
+        Cache::forget('public_catalog_bootstrap_v2');
 
         $msg = $status === 'paused' 
             ? 'ইন-অ্যাপ নোটিশ সাময়িকভাবে স্থগিত (Paused) করা হয়েছে।' 

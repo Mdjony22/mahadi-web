@@ -92,7 +92,7 @@ return new class extends Migration
                 $table->text('gallery')->nullable();
             }
             if (!Schema::hasColumn('games', 'provider')) {
-                $table->string('provider')->default('Lak44 Gaming');
+                $table->string('provider')->default('Platform Gaming');
             }
             if (!Schema::hasColumn('games', 'rtp')) {
                 $table->decimal('rtp', 5, 2)->default(96.50);

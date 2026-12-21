@@ -19,7 +19,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
   const handleSelectCategory = (catKey) => {
     onClose();
-    window.dispatchEvent(new CustomEvent('lak44_select_category', { detail: catKey }));
+    window.dispatchEvent(new CustomEvent('app_select_category', { detail: catKey }));
     navigate(`/?category=${encodeURIComponent(catKey)}`);
   };
 
@@ -44,7 +44,7 @@ export default function Sidebar({ isOpen, onClose }) {
       />
       <div className={`sidebar ${isOpen ? 'active' : ''}`} id="sidebarMenu">
         <div className="sidebar-header">
-          <span>{initData?.settings?.site_name || 'Lak44'} Menu</span>
+          <span>{initData?.settings?.site_name || 'Platform'} Menu</span>
           <button type="button" className="sidebar-close" onClick={onClose} aria-label="Close Sidebar">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>

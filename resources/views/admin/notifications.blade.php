@@ -424,7 +424,7 @@
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center justify-between">
-                                        <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider">LAK44 APP</span>
+                                        <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider">{{ strtoupper(\App\Models\Setting::get('site_name') ?: config('app.name', 'Platform')) }} APP</span>
                                         <span class="text-[9px] text-slate-400">এখনই</span>
                                     </div>
                                     <div class="text-xs font-bold text-white truncate mt-0.5">

@@ -75,7 +75,7 @@ class PlayerAgentRequestController extends Controller
                     [
                         'name' => $agentProfile->user->name,
                         'phone' => $agentProfile->user->phone ?? '01600000000',
-                        'email' => $agentProfile->user->email ?? ($agentProfile->user->username . '@lak44.com'),
+                        'email' => $agentProfile->user->email ?? ($agentProfile->user->username . '@' . (parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'example.com')),
                         'password' => $agentProfile->user->password,
                         'code' => $agentProfile->agent_code,
                         'balance' => $agentProfile->user->wallet->agent_balance ?? 0.00,
